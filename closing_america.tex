@@ -1,0 +1,757 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+
+% ─── Theme ────────────────────────────────────────────────────────────────────
+\usetheme{metropolis}
+\usepackage{appendixnumberbeamer}
+
+% ─── Packages ─────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{multimedia}   % for \movie{}{} — requires Adobe Acrobat to play
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{array}
+\usepackage{multirow}
+
+% ─── Colors ───────────────────────────────────────────────────────────────────
+\definecolor{accentblue}{HTML}{4C8DFF}
+\definecolor{accentcyan}{HTML}{22D3EE}
+\definecolor{accentamber}{HTML}{F59E0B}
+\definecolor{accentrose}{HTML}{F43F5E}
+\definecolor{accentgreen}{HTML}{10B981}
+\definecolor{bgdark}{HTML}{0F1628}
+\definecolor{textmuted}{HTML}{8A94A8}
+
+\setbeamercolor{frametitle}{bg=bgdark, fg=white}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{alerted text}{fg=accentrose}
+\setbeamercolor{example text}{fg=accentgreen}
+
+% ─── Custom commands ──────────────────────────────────────────────────────────
+\newcommand{\papertag}[1]{%
+  \begin{tikzpicture}[baseline]
+    \node[fill=accentblue!15, draw=accentblue!40, rounded corners=3pt,
+          inner sep=3pt, font=\footnotesize\color{accentblue}] {#1};
+  \end{tikzpicture}\vspace{4pt}%
+}
+
+\newcommand{\statbox}[2]{%
+  \begin{tikzpicture}
+    \node[fill=gray!8, draw=gray!25, rounded corners=6pt,
+          inner sep=10pt, text width=3.2cm, align=center] {%
+      {\Large\bfseries\color{accentcyan}#1}\\[4pt]
+      {\footnotesize\color{textmuted}#2}};
+  \end{tikzpicture}%
+}
+
+% ─── Title info ───────────────────────────────────────────────────────────────
+\title{The Closing of America}
+\subtitle{The Economic Consequences of Immigration and Trade Restrictions}
+\author{}
+\date{}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\maketitle
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Immigration: Overview}
+  \textbf{Immigration: Effect on Native Population Wages and Economic Growth}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Causality and Immigration --- Example of Crime Research}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{Is There a Relationship Between Immigration and Crime?}
+  \begin{block}{}
+    Trump says immigration causes crime.
+  \end{block}
+  \pause
+  But is the raw correlation causal?
+\end{frame}
+
+\begin{frame}{Negative Relationship Between Crime and Immigration}
+  \begin{center}
+    \includegraphics[width=0.82\textwidth]{assets/more_imm__less_crime.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{There Is a Negative Relationship --- But Is It Causal?}
+  \begin{itemize}
+    \item The raw data show \emph{more} immigration is associated with \emph{less} crime.
+    \item But immigrants likely choose low-crime areas --- reverse causality.
+    \item To study causal impact, ideally we would have an RCT --- a random shock of immigrants to cities.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Solving the Causality Problem}
+  \textbf{Shift-Share Instruments}
+  \begin{itemize}
+    \item Uses historical settlement patterns to predict current immigration.
+    \item If immigrants go to existing enclaves based on historical ties, this is a ``lagged'' effect, unassociated with current crime fluctuations.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Shift-Share: Historical Shares}
+  \begin{center}
+    \includegraphics[width=0.90\textwidth]{assets/shift_share_shares_wide.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Shift-Share: National Shocks}
+  \begin{center}
+    \includegraphics[width=0.90\textwidth]{assets/shift_share_shocks_wide.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{What the Research Finds: Immigration and Crime}
+  \small
+  \begin{tabular}{lp{3.2cm}cc}
+    \toprule
+    \textbf{Paper} & \textbf{Identification} & \textbf{Violent} & \textbf{Property} \\
+    \midrule
+    Butcher \& Piehl (1998) & Historical settlement & \textcolor{accentgreen}{None} & \textcolor{accentgreen}{None} \\
+    Spenkuch (2014)         & Historical settlement & \textcolor{accentgreen}{None} & Insig.\ in IV \\
+    Chalfin (2014)          & Mexican droughts      & \textcolor{accentgreen}{None} & \textcolor{accentgreen}{None} \\
+    Chalfin (2015)          & Mexico birth rates    & \textcolor{accentamber}{Mixed$^*$} & \textcolor{accentgreen}{Decrease} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{6pt}
+  \footnotesize $^*$ $\uparrow$ Aggravated Assault; $\downarrow$ Rape
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Native Wages and The Mariel Boatlift}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{The Effect on Wages}
+  \begin{itemize}
+    \item Common concern: immigrants increase labor supply, driving down wages for native-born workers.
+    \item How do we test this causally?
+    \item We need a \textbf{natural experiment}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Mariel Boatlift (1980)}
+  \begin{itemize}
+    \item April--October 1980: $\sim$125,000 Cuban immigrants arrived in Miami.
+    \item Increased Miami's labor force by \textbf{7\%} in a few months.
+    \item Predominantly low-skilled workers.
+    \item \textbf{Why this is useful:} A sudden, localized shock driven by foreign political factors --- not Miami's economy.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Findings}
+  \begin{itemize}
+    \item \textbf{David Card (1990):} Essentially no significant effect on wages or unemployment for native workers. Miami's labor market absorbed the influx rapidly.
+    \item \textbf{George Borjas (2017):} If you narrow to high-school dropouts, there was a \textcolor{accentrose}{short-run wage drop of 3--4\%} for that specific sub-group.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{More Broadly: Borjas's Own Caveat}
+  \begin{itemize}
+    \item Borjas used historical patterns of immigration to predict impacts on wages across cities.
+    \item \textbf{His paper is estimating the short-run impact.}
+  \end{itemize}
+  \begin{quote}
+    ``The assumption of a constant capital stock implies that the resulting wage consequences should be interpreted as short-run impacts. Over time\ldots\ changes in factor prices will fuel adjustments in the capital stock that attenuate the wage effects.''
+  \end{quote}
+\end{frame}
+
+\begin{frame}{Borjas: Short-Run Effect}
+  \begin{itemize}
+    \item Borjas finds a 10\% increase in labor supply for a given education level decreases wages in that group by 3--4\%.
+    \item In the long run, businesses invest, capital expands, and the economy grows to match the larger population.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Long Run}
+  \begin{itemize}
+    \item Once capital has expanded, the wage impact depends on: is immigrant labor a \textbf{complement} or a \textbf{substitute} to native labor?
+    \item \textbf{If substitute:} immigrants and natives compete for the same jobs --- wages for natives permanently lower.
+    \item \textbf{If complement:} immigrants and natives do different tasks, each making the other more productive --- native wages rise.
+    \item Let's look at the evidence.
+  \end{itemize}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Research Papers on Immigration Restrictions}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{The Chinese Exclusion Act --- Methods}
+  \papertag{Long, Medici, Qian, Tabellini 2024}
+  \begin{itemize}
+    \item Question: Did removing Chinese workers help white workers --- or hurt everyone?
+    \item The 1882 Act hit counties differently depending on their pre-ban Chinese population.
+    \item \textbf{Strategy:} Compare high vs.\ low Chinese-share counties before and after 1882. A federal law's timing is not driven by any one county's conditions --- a clean natural experiment.
+    \item Placebo test: same analysis on eastern states (few Chinese workers) found nothing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Chinese Exclusion Act --- Findings}
+  \papertag{Long, Medici, Qian, Tabellini 2024}
+
+  \textit{Removing Chinese workers did not help white workers --- it hurt them too.}
+
+  \medskip
+  \begin{center}
+    \statbox{$-$62\%}{Manufacturing Output Growth} \quad
+    \statbox{$-$54--69\%}{Manufacturing Establishments Growth} \quad
+    \statbox{$-$28\%}{White Male Labor Supply Growth}
+  \end{center}
+
+  \medskip
+  \begin{itemize}
+    \item White workers did \textbf{not} take the jobs Chinese workers left.
+    \item The Act slowed economic growth across 8 western states for at least 60 years.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gifts of the Immigrants, Woes of the Natives --- Methods}
+  \papertag{Tabellini 2020}
+  \begin{itemize}
+    \item Question: Did immigrants in the early 1900s cause economic change, or just move to places already changing?
+    \item The Immigration Acts of 1921 and 1924 imposed country-by-country quotas --- for political reasons unrelated to any city's conditions.
+    \item Combined with the fact that immigrants follow earlier waves of their own nationality, this predicts which cities received more immigrants for reasons outside local trends.
+    \item Study covers 180 US cities, 1910--1930.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gifts of the Immigrants, Woes of the Natives --- Findings}
+  \papertag{Tabellini 2020}
+  \begin{itemize}
+    \item \textbf{Economically:} For every 10 immigrants, 2 additional native workers found employment. Natives moved into better-paying occupations; manufacturing output rose.
+    \item \textbf{Politically:} The same cities elected more conservative politicians, cut public spending (especially education), and voted for further immigration restrictions.
+    \item The backlash was not driven by economic competition --- it was driven by cultural and religious differences.
+    \item Immigration was good for people's wallets and bad for political tolerance --- at the same time.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Bracero Exclusion --- Methods}
+  \papertag{Clemens, Lewis, Postel 2018}
+  \begin{itemize}
+    \item Question: If we remove half a million foreign farm workers, do American farm workers get better pay and more jobs?
+    \item In 1965, the US abruptly ended the Bracero Program, removing $\sim$500,000 Mexican seasonal workers.
+    \item \textbf{Strategy:} States varied in bracero exposure. That variation --- driven by historical work locations, not current conditions --- lets researchers compare heavily vs.\ lightly exposed states.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Bracero Exclusion --- Findings}
+  \papertag{Clemens, Lewis, Postel 2018}
+  \begin{itemize}
+    \item Removing braceros did \textbf{not} raise wages or employment for American farm workers.
+    \item Instead, farms responded two ways:
+      \begin{itemize}
+        \item \textbf{Mechanized:} Bought machines to replace bracero hand-labor.
+        \item \textbf{Changed crops:} Switched to less labor-intensive crops.
+      \end{itemize}
+    \item The jobs did not transfer to American workers --- they simply disappeared.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The H-2B Lottery --- Methods}
+  \papertag{Clemens \& Lewis 2022}
+  \begin{itemize}
+    \item Question: What happens to a business when it gets --- or doesn't get --- low-skill immigrant workers?
+    \item The US caps H-2B visas (seasonal, non-agricultural). When oversubscribed, the government runs a \textbf{literal lottery}.
+    \item Winning or losing is purely by chance --- as close to a randomized experiment as economics gets.
+    \item Researchers surveyed lottery entrants in 2021 and 2022, comparing winners to losers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The H-2B Lottery --- Findings}
+  \papertag{Clemens \& Lewis 2022}
+  \begin{itemize}
+    \item Lottery winners significantly increased production, investment, and profits.
+    \item Lottery losers produced less and earned less.
+    \item Crucially: winning the lottery did \textbf{not} displace American workers. Native employment was unchanged or slightly higher at winning firms.
+    \item Immigrant and American workers were doing different tasks --- complements, not substitutes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Immigration, Innovation, and Growth --- Methods}
+  \papertag{Burchardi, Chaney, Hassan, Tarquinio, Terry 2020}
+  \begin{itemize}
+    \item Question: Does immigration \emph{cause} more innovation, or do immigrants just move to already-innovative places?
+    \item Using 130 years of migration records, researchers predict immigration into each county based on deep historical settlement patterns and recent national flows from each source country.
+    \item Because the prediction is based on century-old patterns, any relationship with innovation is likely causal.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Immigration, Innovation, and Growth --- Findings}
+  \papertag{Burchardi, Chaney, Hassan, Tarquinio, Terry 2020}
+  \begin{itemize}
+    \item Immigration causally increases innovation and raises wages for native-born workers.
+  \end{itemize}
+
+  \medskip
+  \begin{center}
+    \statbox{+21\%}{More local patenting per 10,000 immigrants} \quad
+    \statbox{+\$290/yr}{Added to native wages per county}
+  \end{center}
+
+  \medskip
+  \begin{itemize}
+    \item Structural model estimate: if immigration had stopped after 1965, roughly \textcolor{accentrose}{8\% less innovation} and \textcolor{accentrose}{5\% lower wages} for American workers today (model-dependent).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Effect on Prices}
+  \begin{itemize}
+    \item Immigration expands both demand \emph{and} the workforce that meets it. In most markets, supply keeps pace and prices are broadly unaffected.
+    \item \textbf{Housing is different.} Construction takes time, land is constrained, and zoning restricts new building.
+    \item Does immigration drive up housing prices by adding demand that supply cannot quickly meet?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cracking Down, Pricing Up --- Methods}
+  \papertag{Howard, Wang \& Zhang 2024}
+  \begin{itemize}
+    \item Question: What happens to housing when immigration enforcement removes undocumented construction workers?
+    \item The \textbf{Secure Communities} program rolled out county by county (2008--2013), eventually deporting over 300,000 undocumented immigrants.
+    \item Staggered rollout --- not driven by local housing conditions --- allows a clean before/after comparison across counties.
+    \item Construction is one of the largest employers of undocumented workers.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cracking Down, Pricing Up --- Findings}
+  \papertag{Howard, Wang \& Zhang 2024}
+
+  \textit{Native-born construction workers also lost jobs. Deportations made the housing crisis worse.}
+
+  \medskip
+  \begin{center}
+    \statbox{$-$2,578}{Fewer housing units permitted (per 500k-resident county, 3 yrs after)} \quad
+    \statbox{+18\%}{New construction price increase (3 yrs after)} \quad
+    \statbox{+10\%}{Existing home price increase (3 yrs after)}
+  \end{center}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Fiscal Effects}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{The Fiscal Effect}
+  \begin{itemize}
+    \item Do immigrants cost more in public services than they pay in taxes?
+    \item Two approaches:
+      \begin{itemize}
+        \item Impact on net government flows
+        \item Taxes paid vs.\ services received by individuals
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The NAS Approach to Fiscal Impact}
+  \begin{itemize}
+    \item In 2016, the National Academies of Sciences was commissioned to produce a comprehensive estimate of the fiscal impact of immigration on the federal government.
+    \item They counted taxes immigrants pay minus services they use.
+    \item \textbf{Overall finding:} The average immigrant reduces the deficit --- a net fiscal positive.
+    \item \textbf{But:} Low-education immigrants appear to be a net fiscal cost of \textcolor{accentrose}{$-$\$109,000} in present value over their lifetime.
+    \item What the NAS omits: when a firm hires an immigrant, it also invests in more capital --- and the profits generate tax revenue not credited to the immigrant.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Fiscal Effect: Adding the Missing Tax}
+  \papertag{Clemens 2022}
+
+  Clemens adds one correction: include taxes paid on capital profits that immigrant labor makes possible.
+
+  \medskip
+  \begin{center}
+    \begin{tabular}{lrr}
+      \toprule
+      & \textbf{Estimate} & \textbf{Source} \\
+      \midrule
+      Low-education immigrant & \textcolor{accentrose}{$-$\$109,000} & NAS \\
+      Low-education immigrant & \textcolor{accentgreen}{+\$128,000} & Clemens (corrected) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+
+  \medskip
+  The overall average immigrant's positive fiscal impact is \textbf{3.2$\times$ larger} once capital taxes are included.
+\end{frame}
+
+\begin{frame}{The Immigration Surge and the Federal Budget}
+  \papertag{CBO, July 2024}
+  \begin{itemize}
+    \item The 2021--2026 immigration surge will \textbf{reduce federal deficits by \$900 billion} over 2024--2034.
+    \item \textbf{\$1.2 trillion} in additional federal revenue (income and payroll taxes).
+    \item \textbf{\$0.3 trillion} in additional federal outlays (mandatory programs and interest).
+    \item Net effect: the immigration surge \textcolor{accentgreen}{improves} the fiscal outlook.
+  \end{itemize}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Gains to Immigrants}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{}
+  \begin{center}
+    \Large\bfseries
+    Is it wrong for us to benefit from immigrant labor?
+  \end{center}
+\end{frame}
+
+\begin{frame}{The Gains to Immigrants Are Enormous}
+  \papertag{Clemens (2011) --- ``Trillion-Dollar Bills on the Sidewalk?'' \emph{JEP}}
+
+  Immigrants come here because America is a great country --- a place of extraordinary opportunity. Coming here makes their lives dramatically better.
+
+  \medskip
+  \begin{center}
+    \statbox{10$\times$+}{How much more an identical worker earns in the US vs.\ countries like Haiti or Nigeria}
+  \end{center}
+
+  \medskip
+  The gains to the immigrant vastly exceed any cost or benefit to us. Deportation doesn't just hurt our economy --- it takes away a life-changing opportunity from people who came here because America works.
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part I: Conclusion --- Immigration}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{Conclusion: Immigration}
+  \begin{itemize}
+    \item[\faCheckCircle] In the long run, immigrant and native labor are \textbf{complements, not substitutes} --- each makes the other more productive.
+    \item[\faExclamationTriangle] \textbf{First few years after a deportation surge:} Wages may rise slightly and housing prices may fall.
+    \item[\faTimesCircle] \textbf{After those few years, these reverse.} The long-run effect is lower wages, higher housing prices, less innovation, and slower growth.
+  \end{itemize}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part II: Trade Restrictions --- The Case of Tariffs}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{A Personal Note on Tariffs}
+  \begin{itemize}
+    \item I came to economics through activism --- the Jubilee 2000 campaign, which fought to cancel the debts of the poorest countries.
+    \item Part of that fight was opposing the IMF forcing developing countries to drop their tariffs as a condition of loans (``structural adjustment'').
+    \item \textbf{I am not against tariffs in principle.} They can be a legitimate tool of economic policy.
+    \item What I am against is the specific way the Trump tariffs are being used.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Do Countries Use Tariffs?}
+  \begin{itemize}
+    \item \textbf{Industrial Policy} --- Protecting and encouraging specific domestic industries.
+    \item \textbf{Revenue} --- Generating income for the government.
+    \item \textbf{Negotiations} --- Using tariffs as leverage in trade deals.
+  \end{itemize}
+\end{frame}
+
+% ── Industrial Policy ──────────────────────────────────────────────────────────
+
+\begin{frame}{Why Do Countries Use Tariffs? \hfill\textcolor{accentcyan}{Industrial Policy}}
+  \begin{itemize}
+    \item \textbf{\textcolor{accentcyan}{Industrial Policy}} --- Protecting and encouraging specific domestic industries.
+    \item Revenue --- Generating income for the government.
+    \item Negotiations --- Using tariffs as leverage in trade deals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparative Advantage}
+  \begin{itemize}
+    \item Every country gains from trade by specializing in what it produces most efficiently --- \textbf{comparative advantage} (Ricardo).
+    \item But countries may not want to stay where their comparative advantage currently lies.
+    \item A developing country with a comparative advantage in agriculture faces a problem: low wages, limited technology spillovers, little long-run growth.
+    \item They may want to \emph{change} their comparative advantage --- to move into industry and technology. That takes time and protection while industries develop.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Industrial Development}
+  \begin{itemize}
+    \item Developing countries often can't compete with established foreign industries on day one.
+    \item A targeted tariff can give a domestic industry time to grow, learn, and become competitive --- the \textbf{infant industry argument}.
+    \item This is how South Korea, Taiwan, and Japan built their industrial bases --- and how the early United States protected its manufacturing from British competition.
+    \item The IMF forcing poor countries to drop these protections prematurely --- before industries could develop --- is what economists and activists criticized.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Industrial Development --- Does It Apply to the US?}
+  \begin{itemize}
+    \item For a developed economy like the US, the infant industry argument largely doesn't apply.
+    \item When the US wants to enter a new high-tech field, \textbf{subsidies are generally a better tool than tariffs.}
+    \item Why? Tariffs protect by raising the cost of imports. But every downstream industry that \emph{uses} that good pays more too.
+    \item A tariff on steel protects steelmakers. It taxes everyone who buys steel.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Impact of Tariff Reductions on GDP per Capita}
+  \begin{center}
+    \includegraphics[width=0.82\textwidth]{assets/heterogeneity_gdp_tariffs.png}
+  \end{center}
+  \vspace{-4pt}
+  {\footnotesize Manufacturing countries (right) benefit from free trade. Non-manufacturing countries (left) may see negative impacts --- suggesting a role for protection in early development.}
+\end{frame}
+
+\begin{frame}{Case Study: Steel Tariffs (2018)}
+  \papertag{Flaaen \& Pierce, Federal Reserve 2019}
+
+  \textbf{Policy:} 25\% tariff on imported steel.
+
+  \medskip
+  \begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      & \textbf{Steel Producers} & \textbf{Steel Users} \\
+      \midrule
+      Jobs & \textcolor{accentgreen}{+1,000} & \textcolor{accentrose}{$-$75,000} \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+
+  \medskip
+  For every \textbf{1} job saved in the steel industry, \textbf{75} were lost in industries that \emph{use} steel (autos, construction, appliances).
+\end{frame}
+
+\begin{frame}{Tariffs for Industrial Policy Must Be Carefully Targeted}
+  \begin{itemize}
+    \item Must apply to \textbf{final goods} in the target sector --- not inputs used across the whole economy.
+    \item The domestic market must be \textbf{large enough} to support a competitive industry at scale.
+    \item Must last \textbf{long enough} for firms to invest --- but \textbf{not permanently} (indefinite protection breeds complacency).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Trump on Tariffs as Industrial Policy}
+  % Video: embedded for Adobe Acrobat playback only
+  % File: assets/Trump-Childcare-Trim.mp4
+  \begin{center}
+    \movie[width=0.80\textwidth, height=0.55\textwidth, autostart=false,
+           poster, label=trumpvid]{%
+      \includegraphics[width=0.80\textwidth]{assets/Trump-Childcare-Trim.png}%  % poster frame — export one manually
+    }{assets/Trump-Childcare-Trim.mp4}
+
+    \vspace{4pt}
+    {\footnotesize\textcolor{textmuted}{[Click to play in Adobe Acrobat Reader]}}
+  \end{center}
+\end{frame}
+
+\begin{frame}{The Cost of Misplaced Tariffs}
+  \begin{itemize}
+    \item Every misplaced tariff forces us to dedicate economic resources --- workers, capital, land --- to producing something we could import cheaply.
+    \item Those resources are no longer available for the things we actually do well.
+    \item This is not just inefficiency. It is a real reduction in living standards --- less of everything, for everyone.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Petition of the Candlemakers --- Fr\'ed\'eric Bastiat, 1845}
+  \begin{quote}
+    ``We are suffering from the ruinous competition of a foreign rival who apparently works under conditions so far superior to our own for the production of light that he is flooding the domestic market with it at an incredibly low price\ldots\ This rival is none other than the sun.''
+  \end{quote}
+
+  \medskip
+  A satirical argument for tariffs on sunlight to protect candle-makers from unfair foreign competition.
+
+  \smallskip
+  \textcolor{textmuted}{Bastiat's point: protecting an industry from cheaper competition always sounds reasonable to the protected industry. The costs fall on everyone else.}
+\end{frame}
+
+% ── Revenue ───────────────────────────────────────────────────────────────────
+
+\begin{frame}{Why Do Countries Use Tariffs? \hfill\textcolor{accentcyan}{Revenue}}
+  \begin{itemize}
+    \item \textcolor{textmuted}{Industrial Policy} --- \textcolor{textmuted}{Protecting and encouraging specific domestic industries.}
+    \item \textbf{\textcolor{accentcyan}{Revenue}} --- Generating income for the government.
+    \item Negotiations --- Using tariffs as leverage in trade deals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tariffs for Revenue: Not Free Money}
+  \begin{itemize}
+    \item Tariffs are paid by domestic buyers --- importers, manufacturers, consumers. Studies find \textcolor{accentrose}{$>$95\%} of the cost falls on Americans, not foreign exporters.
+    \item To judge tariffs as a revenue source: how efficient is this compared to other taxes?
+    \item The goal is to raise revenue while minimizing the drag on GDP.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{How Efficient Taxes Work}
+  \begin{itemize}
+    \item Economic damage from a tax rises with the \textbf{square of the rate} --- a 10\% tariff is four times more damaging than a 5\% tariff.
+    \item For revenue purposes: you want a \textbf{wide base with low rates}.
+    \item The more a tax changes behavior, the more economic damage it causes.
+    \item Income taxes hit a broad base and change behavior relatively little --- efficient. Tariffs hit a narrow base at high rates and distort behavior significantly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tariffs Are Uniquely Distortionary}
+  \begin{itemize}
+    \item Unlike income or sales taxes, tariffs simultaneously distort \textbf{two} decisions: what consumers buy \emph{and} what domestic producers make.
+    \item An income tax creates one wedge (work vs.\ not work). A tariff creates two wedges --- between imported and domestic goods for consumers, and between export production vs.\ protected production for firms.
+    \item The result: tariffs generate \textbf{two sources of waste} rather than one --- roughly twice as distortionary as a tax on the same goods.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tariffs: Supply, Demand, and Deadweight Loss}
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=9cm, height=6.5cm,
+      xlabel={Quantity}, ylabel={Price},
+      xmin=0, xmax=110, ymin=0, ymax=110,
+      axis lines=left,
+      xtick=\empty, ytick=\empty,
+      clip=false
+    ]
+      % Demand: P = 100 - Q
+      \addplot[thick, blue!70, domain=0:100] {100 - x} node[right] {D};
+      % Supply: P = 10 + Q
+      \addplot[thick, red!70, domain=0:90] {10 + x} node[right] {S};
+
+      % World price Pw = 30, tariff t = 15 => Pw+t = 45
+      % At Pw=30: Qs=20, Qd=70
+      % At Pw+t=45: Qs=35, Qd=55
+
+      % CS area (at Pw, no tariff)
+      \addplot[fill=green!20, opacity=0.6, draw=none] coordinates {(0,100)(70,30)(0,30)} \closedcycle;
+      % PS area
+      \addplot[fill=blue!15, opacity=0.6, draw=none] coordinates {(0,10)(20,30)(0,30)} \closedcycle;
+      % Revenue rect (with tariff)
+      \addplot[fill=orange!30, opacity=0.7, draw=none] coordinates {(35,30)(35,45)(55,45)(55,30)} \closedcycle;
+      % DWL triangles
+      \addplot[fill=red!30, opacity=0.7, draw=none] coordinates {(20,30)(35,45)(35,30)} \closedcycle;
+      \addplot[fill=red!30, opacity=0.7, draw=none] coordinates {(55,45)(70,30)(55,30)} \closedcycle;
+
+      % Price lines
+      \addplot[dashed, gray, thick, domain=0:105] {30} node[right] {\small$P_W$};
+      \addplot[thick, black, domain=0:105] {45} node[right] {\small$P_W\!+\!t$};
+    \end{axis}
+
+    % Legend
+    \node[fill=green!20, draw=green!50, minimum width=10pt, minimum height=8pt] at (5.8,5.5) {};
+    \node[right, font=\tiny] at (6.1,5.5) {Consumer Surplus};
+    \node[fill=blue!15, draw=blue!30, minimum width=10pt, minimum height=8pt] at (5.8,5.0) {};
+    \node[right, font=\tiny] at (6.1,5.0) {Producer Surplus};
+    \node[fill=orange!30, draw=orange!50, minimum width=10pt, minimum height=8pt] at (5.8,4.5) {};
+    \node[right, font=\tiny] at (6.1,4.5) {Tariff Revenue};
+    \node[fill=red!30, draw=red!50, minimum width=10pt, minimum height=8pt] at (5.8,4.0) {};
+    \node[right, font=\tiny] at (6.1,4.0) {Deadweight Loss};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Why I Opposed the IMF --- And Why Trump Tariffs Are Different}
+  \begin{itemize}
+    \item In many developing countries, trade is \textbf{80\% of GDP} and formal employment may be only 20\%. Tariffs collected at a port can be the most practical revenue source.
+    \item Forcing those countries to drop tariffs prematurely was asking them to give up their most workable tax before they had an alternative.
+    \item The US is a completely different situation:
+      \begin{itemize}
+        \item Trade is only $\sim$\textbf{14\% of US GDP}.
+        \item We have a sophisticated income tax system with a broad base.
+        \item Trump's rates are extremely high --- the square-of-the-rate damage is enormous relative to revenue raised.
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Projected Tariff Revenue (2025--2034)}
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{assets/tariff_revenue_projection.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Projected GDP Impact}
+  \begin{itemize}
+    \item \textbf{Yale Budget Lab:} 1.1\% reduction in real GDP growth for 2025.
+    \item \textbf{Tax Foundation:} Long-run GDP reduction of 0.8\% (accounting for retaliation).
+    \item \textbf{OECD:} US growth slowing from 2.8\% to 1.6\% in 2025.
+    \item \textbf{Penn Wharton Budget Model:} Long-run cumulative GDP reduction of 6--8\%.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The Cost of Tariffs: Revenue vs.\ Lost Growth}
+  \begin{center}
+    \includegraphics[width=0.85\textwidth]{assets/tariff_impact_projection_2025_2034.png}
+  \end{center}
+\end{frame}
+
+% ── Negotiations ──────────────────────────────────────────────────────────────
+
+\begin{frame}{Why Do Countries Use Tariffs? \hfill\textcolor{accentcyan}{Negotiations}}
+  \begin{itemize}
+    \item \textcolor{textmuted}{Industrial Policy} --- \textcolor{textmuted}{Protecting and encouraging specific domestic industries.}
+    \item \textcolor{textmuted}{Revenue} --- \textcolor{textmuted}{Generating income for the government.}
+    \item \textbf{\textcolor{accentcyan}{Negotiations}} --- Using tariffs as leverage in trade deals.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tariffs as Negotiation}
+  \begin{itemize}
+    \item We have seen how tariffs can harm the country implementing them. They do even more damage to the foreign countries whose exports they hit.
+    \item This gives them leverage: each country wants to \emph{keep} its tariffs as a bargaining chip to get others to drop theirs.
+    \item Countries can negotiate mutual reductions: ``I'll lower mine if you lower yours.'' This is the logic behind the WTO and most trade agreements.
+    \item This is precisely why I objected to IMF structural adjustment forcing developing countries to \textbf{unilaterally} drop their tariffs --- they gave up their negotiating position and got nothing in return.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tariffs as Negotiation: The Problem}
+  \begin{quote}
+    ``You are pulling out a grenade and threatening to hurt both of us at the same time.''
+  \end{quote}
+  \begin{itemize}
+    \item Using tariffs as leverage only works if the threat is credible.
+    \item The more domestically damaging your tariffs are, the less credible your threat becomes. Trading partners can simply wait you out.
+    \item Current US policy appears aimed at negotiation --- but with rates so high and applied so broadly that they cause serious domestic damage before any deals are struck.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{World Reaction to Liberation Day Tariffs}
+  Many countries did not panic. Three reasons why:
+
+  \medskip
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \textbf{\textcolor{accentblue}{TACO}}\\
+      \textit{Trump Always Chickens Out.} Based on his record, trading partners calculated he would back down --- and largely waited him out.
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{\textcolor{accentamber}{The System}}\\
+      The US legal system would constrain him. The Supreme Court largely did --- striking down the legal basis for the most sweeping tariffs.
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{\textcolor{accentcyan}{Give Him a Win}}\\
+      Give Trump something to brag about. A symbolic concession or repackaged commitment --- and the tariffs come down.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The Trade Deficit Contradiction}
+  \begin{itemize}
+    \item Liberation Day tariffs were justified as necessary to eliminate the US trade deficit.
+    \item At the same time, Trump has repeatedly bragged about securing commitments of foreign investment in the United States.
+  \end{itemize}
+
+  \medskip
+  \begin{alertblock}{}
+    \textbf{These are the same thing.} Foreign investment \emph{is} a trade deficit --- by definition.
+  \end{alertblock}
+
+  \medskip
+  \begin{itemize}
+    \item Countries have learned to repackage existing plans or pre-announced investments as new commitments secured by Trump's tariff pressure.
+    \item Trump declares victory. Tariffs come down. Nothing actually changed.
+  \end{itemize}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\section{Part II: Conclusion --- Trade \& Tariffs}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\begin{frame}{Conclusion: Trade \& Tariffs}
+  \begin{itemize}
+    \item[\faChartLine] Maintaining Trump's Liberation Day tariffs would likely have \textbf{slowed GDP growth by at least half a percentage point per year} --- a permanent drag on the economy.
+    \item[\faIndustry] Tariffs \textbf{directed labor and capital into less productive work} --- protecting industries where the US has no comparative advantage while taxing industries that do.
+    \item[\faDollarSign] Revenue gains would have been \textbf{modest and temporary} --- shrinking as decreasing GDP cuts into income tax revenue.
+  \end{itemize}
+\end{frame}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\end{document}

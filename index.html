@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Closing of America</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ══════════════ THEME VARIABLES ══════════════ */
+        :root {
+            /* Dark mode (default) */
+            --bg-dark: #0a0f1a;
+            --bg-slide: #0f1628;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --text-primary: #e8ecf4;
+            --text-secondary: #8a94a8;
+            --text-muted: #5a6478;
+            --accent-blue: #4c8dff;
+            --accent-cyan: #22d3ee;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-emerald: #10b981;
+            --accent-violet: #8b5cf6;
+            --gradient-hero: linear-gradient(135deg, #1a1a4e 0%, #0f1628 40%, #0a1628 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --shadow-glow: 0 0 60px rgba(76, 141, 255, 0.08);
+            --title-gradient: linear-gradient(135deg, #e8ecf4 0%, #a5b4cc 100%);
+            --section-gradient: linear-gradient(135deg, #e8ecf4, #c0ccdf);
+            --blockquote-bg: rgba(139, 92, 246, 0.06);
+            --table-header-bg: rgba(34, 211, 238, 0.06);
+            --table-header-border: rgba(34, 211, 238, 0.15);
+            --stat-gradient: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            --nav-bg: rgba(10, 15, 26, 0.85);
+            --img-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        html.light {
+            --bg-dark: #f5f7fa;
+            --bg-slide: #ffffff;
+            --bg-card: rgba(0, 0, 0, 0.03);
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent-blue: #2563eb;
+            --accent-cyan: #0891b2;
+            --accent-amber: #d97706;
+            --accent-rose: #dc2626;
+            --accent-emerald: #059669;
+            --accent-violet: #7c3aed;
+            --gradient-hero: linear-gradient(135deg, #eef2ff 0%, #f8fafc 40%, #f1f5f9 100%);
+            --gradient-accent: linear-gradient(135deg, #2563eb, #0891b2);
+            --border-subtle: rgba(0, 0, 0, 0.08);
+            --shadow-glow: 0 0 60px rgba(37, 99, 235, 0.06);
+            --title-gradient: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            --section-gradient: linear-gradient(135deg, #1a202c, #2d3748);
+            --blockquote-bg: rgba(124, 58, 237, 0.06);
+            --table-header-bg: rgba(8, 145, 178, 0.06);
+            --table-header-border: rgba(8, 145, 178, 0.2);
+            --stat-gradient: linear-gradient(135deg, #2563eb, #0891b2);
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --img-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100%; width: 100%;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* ══════════════ PRESENTATION ══════════════ */
+        .presentation { width: 100vw; height: 100vh; position: relative; }
+
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 60px 80px;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1), background 0.4s ease;
+            transform: translateX(40px);
+            background: var(--gradient-hero);
+            overflow-y: auto;
+        }
+        .slide.active { opacity: 1; visibility: visible; transform: translateX(0); }
+        .slide.exit-left { opacity: 0; transform: translateX(-40px); }
+
+        .slide-content { max-width: 1100px; width: 100%; }
+
+        /* ── Title ── */
+        .slide--title {
+            background: radial-gradient(ellipse at 30% 20%, rgba(76,141,255,0.10) 0%, transparent 70%),
+                        radial-gradient(ellipse at 70% 80%, rgba(34,211,238,0.06) 0%, transparent 60%),
+                        var(--gradient-hero);
+        }
+        .slide--title .title-main {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 4.5vw, 4.2rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+            background: var(--title-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 28px;
+        }
+        .slide--title .title-sub {
+            font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 300; color: var(--text-secondary); line-height: 1.6; max-width: 700px;
+        }
+        .title-accent-line { width: 80px; height: 3px; background: var(--gradient-accent); border-radius: 2px; margin-bottom: 32px; }
+
+        /* ── Section Dividers ── */
+        .slide--section {
+            background: radial-gradient(ellipse at 50% 50%, rgba(76,141,255,0.08) 0%, transparent 60%), var(--bg-dark);
+            transition: background 0.4s ease;
+        }
+        .section-number { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 18px; }
+        .section-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 3.5vw, 3.4rem); font-weight: 800; line-height: 1.2;
+            background: var(--section-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        /* ── Content ── */
+        .slide h2 {
+            font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 2.8vw, 2.4rem); font-weight: 700;
+            margin-bottom: 36px; line-height: 1.25; color: var(--text-primary);
+            transition: color 0.4s ease;
+        }
+        .slide ul { list-style: none; padding: 0; }
+        .slide ul li {
+            position: relative; padding-left: 28px; margin-bottom: 22px;
+            font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.7; color: var(--text-secondary);
+            transition: color 0.4s ease;
+        }
+        .slide ul li::before {
+            content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 8px;
+            border-radius: 50%; background: var(--accent-blue); opacity: 0.7;
+        }
+        .slide ul li strong { color: var(--text-primary); font-weight: 600; transition: color 0.4s ease; }
+        .slide .highlight { color: var(--accent-cyan); font-weight: 600; }
+        .slide .warn { color: var(--accent-amber); font-weight: 600; }
+        .slide .negative { color: var(--accent-rose); font-weight: 600; }
+
+        /* ── Blockquote ── */
+        .slide blockquote {
+            border-left: 3px solid var(--accent-violet); padding: 20px 28px; margin: 24px 0;
+            background: var(--blockquote-bg); border-radius: 0 12px 12px 0;
+            font-style: italic; color: var(--text-secondary);
+            font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.8;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* ── Image ── */
+        .slide .image-container { display: flex; justify-content: center; align-items: center; flex: 1; width: 100%; max-height: 70vh; }
+        .slide .image-container img { max-width: 100%; max-height: 65vh; border-radius: 12px; box-shadow: var(--img-shadow); border: 1px solid var(--border-subtle); }
+
+        /* ── Tables ── */
+        .slide table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .slide table th {
+            padding: 14px 18px; text-align: left; font-size: 0.9rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-cyan);
+            background: var(--table-header-bg); border-bottom: 2px solid var(--table-header-border);
+            transition: background 0.4s ease;
+        }
+        .slide table td {
+            padding: 14px 18px; font-size: clamp(0.95rem, 1.2vw, 1.1rem); color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle); line-height: 1.5;
+            transition: color 0.4s ease, border-color 0.4s ease;
+        }
+        .slide table tr:last-child td { border-bottom: none; }
+
+        /* ── Stats ── */
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 24px; }
+        .stat-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 28px; text-align: center;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .stat-card .stat-value {
+            font-size: 2.2rem; font-weight: 800;
+            background: var(--stat-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 8px;
+        }
+        .stat-card .stat-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+        /* ── Paper Tag ── */
+        .paper-tag {
+            display: inline-block; background: rgba(76,141,255,0.12); color: var(--accent-blue);
+            padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 16px;
+        }
+
+        /* ── Step reveals ── */
+        .step-item { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.4s ease; pointer-events: none; }
+        .roadmap-item { font-size: 1.15em; line-height: 2.2; color: var(--text-secondary); transition: color 0.3s; }
+        .roadmap-item .label { transition: color 0.3s; }
+        .roadmap-item.active .label { color: var(--accent-cyan); font-weight: 700; }
+        .roadmap-item.done { color: var(--text-muted); }
+        .step-item.revealed { opacity: 1; transform: none; pointer-events: auto; }
+
+        /* ── Callout ── */
+        .callout { padding: 20px 24px; border-radius: 12px; margin-top: 24px; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; transition: background 0.4s ease; }
+        .callout-warn { background: rgba(245,158,11,0.08); border-left: 3px solid var(--accent-amber); color: var(--text-secondary); }
+        .callout-danger { background: rgba(244,63,94,0.08); border-left: 3px solid var(--accent-rose); color: var(--text-secondary); }
+        .callout-info { background: rgba(76,141,255,0.08); border-left: 3px solid var(--accent-blue); color: var(--text-secondary); }
+
+        /* ── Compare Grid ── */
+        .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+        .compare-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; transition: background 0.4s ease, border-color 0.4s ease; }
+        .compare-card.positive { border-color: rgba(16,185,129,0.2); }
+        .compare-card.neg { border-color: rgba(244,63,94,0.2); }
+        .compare-card h4 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+        .compare-card.positive h4 { color: var(--accent-emerald); }
+        .compare-card.neg h4 { color: var(--accent-rose); }
+        .compare-card p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ── Conclusion ── */
+        .slide--conclusion .conclusion-items { display: flex; flex-direction: column; gap: 24px; }
+        .conclusion-item {
+            display: flex; gap: 20px; align-items: flex-start; padding: 24px;
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .conclusion-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+        .conclusion-icon.warn-bg { background: rgba(245,158,11,0.12); }
+        .conclusion-icon.success-bg { background: rgba(16,185,129,0.12); }
+        .conclusion-icon.info-bg { background: rgba(76,141,255,0.12); }
+        .conclusion-text { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.7; color: var(--text-secondary); }
+        .conclusion-text strong { color: var(--text-primary); }
+
+        /* ══════════════ BRANCH SLIDES ══════════════ */
+        /* Branch slides are skipped by left/right; reached only via ↓ from their parent */
+        .slide--branch { border-top: 2px solid var(--accent-cyan); }
+        .branch-label {
+            position: absolute; top: 14px; right: 80px;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+            color: var(--accent-cyan); opacity: 0.6; text-transform: uppercase;
+        }
+        /* Down-arrow hint shown on slides that have branch children */
+        .has-branch::after {
+            content: '↓ more';
+            position: fixed; bottom: 62px; right: 20px;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+            color: var(--accent-cyan); opacity: 0.55;
+            pointer-events: none;
+        }
+
+        /* ══════════════ NAVIGATION ══════════════ */
+        .nav-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; height: 56px;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 32px;
+            background: var(--nav-bg); backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-subtle); z-index: 1000;
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+        .nav-progress { position: absolute; top: 0; left: 0; height: 2px; background: var(--gradient-accent); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+        .nav-counter { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+        .nav-buttons { display: flex; gap: 8px; }
+        .nav-btn {
+            width: 40px; height: 40px; border: 1px solid var(--border-subtle);
+            background: rgba(255,255,255,0.03); border-radius: 10px;
+            color: var(--text-secondary); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s ease; font-size: 1.1rem;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); border-color: rgba(255,255,255,0.12); }
+        html.light .nav-btn { background: rgba(0,0,0,0.03); }
+        html.light .nav-btn:hover { background: rgba(0,0,0,0.08); color: var(--text-primary); border-color: rgba(0,0,0,0.12); }
+        .nav-btn:active { transform: scale(0.95); }
+
+        /* ══════════════ TABLE OF CONTENTS ══════════════ */
+        .toc-overlay {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .toc-overlay.open { opacity: 1; visibility: visible; }
+        .toc-panel {
+            background: var(--bg-slide); border: 1px solid var(--border-subtle);
+            border-radius: 20px; padding: 2rem 1.5rem;
+            width: min(680px, 90vw); max-height: 80vh;
+            overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+            transform: translateY(16px); transition: transform 0.25s ease;
+        }
+        .toc-overlay.open .toc-panel { transform: translateY(0); }
+        .toc-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .toc-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0.04em; text-transform: uppercase; }
+        .toc-close {
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border-subtle);
+            background: none; color: var(--text-secondary); cursor: pointer; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .toc-close:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+        html.light .toc-close:hover { background: rgba(0,0,0,0.06); }
+        .toc-section {
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+            color: var(--accent-cyan); margin: 1rem 0 0.4rem;
+        }
+        .toc-item {
+            display: flex; align-items: center; gap: 10px; padding: 7px 10px;
+            border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+            color: var(--text-secondary); transition: background 0.15s, color 0.15s;
+            line-height: 1.3;
+        }
+        .toc-item:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+        html.light .toc-item:hover { background: rgba(0,0,0,0.05); }
+        .toc-item.current { color: var(--accent-cyan); font-weight: 600; }
+        .toc-item.current::before { content: '▶'; font-size: 0.6rem; color: var(--accent-cyan); }
+        .toc-item:not(.current)::before { content: ''; display: inline-block; width: 0.6rem; }
+        .toc-num { font-size: 0.72rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 1.8rem; }
+
+        /* ══════════════ THEME TOGGLE ══════════════ */
+        .theme-toggle {
+            position: fixed; top: 20px; right: 24px; z-index: 1001;
+            width: 44px; height: 44px; border-radius: 12px;
+            border: 1px solid var(--border-subtle); background: var(--bg-card);
+            color: var(--text-secondary); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+        .theme-toggle:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); transform: scale(1.05); }
+        html.light .theme-toggle:hover { background: rgba(0,0,0,0.06); }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 28px; }
+            .stat-grid { grid-template-columns: 1fr 1fr; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .nav-bar { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">🌙</button>
+
+    <div class="presentation" id="presentation">
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- PART I: IMMIGRATION                                   -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+
+        <!-- SLIDE 0: TITLE -->
+        <div class="slide slide--title active" data-slide="0">
+            <div class="slide-content">
+                <div class="title-accent-line"></div>
+                <h1 class="title-main">The Closing of America</h1>
+                <p class="title-sub">The Economic Consequences of Immigration and Trade Restrictions</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: Intro -->
+        <div class="slide" data-slide="1">
+            <div class="slide-content">
+                <h2>Immigration: Effect on Native Population Wages and Economic Growth</h2>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Section 1 -->
+        <div class="slide slide--section" data-slide="2">
+            <div class="slide-content" style="text-align:center;">
+                <div class="section-number">Section 1</div>
+                <div class="section-title">Causality and Immigration:<br>Example of Crime Research</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Is there a relationship? (stepped reveal) -->
+        <div class="slide" data-slide="3" data-steps="1">
+            <div class="slide-content">
+                <h2>Is there a relationship between immigration and crime?</h2>
+                <div class="step-item" data-step="1">
+                    <div class="callout callout-danger">
+                        Trump says immigration causes crime.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Graph — negative relationship -->
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2>Negative relationship between crime and immigration</h2>
+                <div class="image-container">
+                    <img src="assets/more_imm__less_crime.png" alt="More Immigration, Less Crime">
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: RCT idea -->
+        <div class="slide" data-slide="5">
+            <div class="slide-content">
+                <h2>There is a negative relationship between crime and immigration.</h2>
+                <ul>
+                    <li>But is it Causal?</li>
+                    <li>It is likely that immigrants are aware of crime and move to places with low crime.</li>
+                    <li>To study causal impact, ideally we would have an RCT — a random shock of immigrants to cities.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Solving the Causality Problem -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Solving the Causality Problem</h2>
+                <ul>
+                    <li><strong>Shift-Share Instruments:</strong></li>
+                    <li>Uses historical settlement patterns to predict current immigration.</li>
+                    <li>If immigrants go to existing enclaves based on historical ties, this is a "lagged" effect, unassociated with current crime fluctuations.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Shift-share shares image [BRANCH] -->
+        <div class="slide slide--branch">
+            <div class="slide-content">
+                <div class="branch-label">↓ Detail</div>
+                <div class="image-container">
+                    <img src="assets/shift_share_shares_wide.png" alt="Shift-share: shares">
+                </div>
+            </div>
+        </div>
+
+        <!-- Shift-share shocks image [BRANCH] -->
+        <div class="slide slide--branch">
+            <div class="slide-content">
+                <div class="branch-label">↓ Detail</div>
+                <div class="image-container">
+                    <img src="assets/shift_share_shocks_wide.png" alt="Shift-share: shocks">
+                </div>
+            </div>
+        </div>
+
+        <!-- Research results: immigration and crime -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>What the Research Finds: Immigration and Crime</h2>
+                <table style="width:100%; border-collapse:collapse; font-size: clamp(0.8rem, 1.1vw, 1rem); margin-top: 0.5rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--table-header-border);">
+                            <th style="text-align:left; padding: 10px 14px; color: var(--accent-cyan); font-weight:600;">Paper</th>
+                            <th style="text-align:left; padding: 10px 14px; color: var(--accent-cyan); font-weight:600;">How They Isolated Cause</th>
+                            <th style="text-align:center; padding: 10px 14px; color: var(--accent-cyan); font-weight:600;">Violent Crime</th>
+                            <th style="text-align:center; padding: 10px 14px; color: var(--accent-cyan); font-weight:600;">Property Crime</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border-subtle);">
+                            <td style="padding: 10px 14px; color: var(--text-primary);">Butcher &amp; Piehl (1998)</td>
+                            <td style="padding: 10px 14px; color: var(--text-secondary);">Where immigrants settled historically</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">No effect</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">No effect</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-subtle);">
+                            <td style="padding: 10px 14px; color: var(--text-primary);">Spenkuch (2014)</td>
+                            <td style="padding: 10px 14px; color: var(--text-secondary);">Historical immigrant settlement patterns</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">No effect</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--text-secondary);">Positive in OLS, not significant in IV</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-subtle);">
+                            <td style="padding: 10px 14px; color: var(--text-primary);">Chalfin (2014)</td>
+                            <td style="padding: 10px 14px; color: var(--text-secondary);">Droughts in Mexico push emigration</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">No effect</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">No effect</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 14px; color: var(--text-primary);">Chalfin (2015)</td>
+                            <td style="padding: 10px 14px; color: var(--text-secondary);">Mexico birth rates predict who migrates</td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-amber);">Mixed<br><span style="color: var(--accent-rose);">↑ Aggravated Assault</span><br><span style="color: var(--accent-emerald);">↓ Rape</span></td>
+                            <td style="padding: 10px 14px; text-align:center; color: var(--accent-emerald);">Decrease</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Section 2 -->
+        <div class="slide slide--section" data-slide="6">
+            <div class="slide-content" style="text-align:center;">
+                <div class="section-number">Section 2</div>
+                <div class="section-title">Native Wages and<br>The Mariel Boatlift</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Wages Intro -->
+        <div class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2>The Effect on Wages</h2>
+                <ul>
+                    <li>Common concern: Immigrants increase labor supply, thus driving down wages for native-born workers.</li>
+                    <li>How do we test this causally without confounding factors?</li>
+                    <li>We need a <strong>Natural Experiment</strong>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Mariel Boatlift -->
+        <div class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2>The Mariel Boatlift (1980)</h2>
+                <ul>
+                    <li>April–October 1980: ~125,000 Cuban immigrants arrived in Miami.</li>
+                    <li>Increased Miami's labor force by <strong>7%</strong> in a few months.</li>
+                    <li>Predominantly low-skilled workers.</li>
+                    <li><strong>Why this is useful:</strong> It was a sudden, localized shock driven by foreign political factors, not by Miami's booming economy.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Card vs Borjas -->
+        <div class="slide" data-slide="9">
+            <div class="slide-content">
+                <h2>The Findings</h2>
+                <ul>
+                    <li><strong>David Card (1990):</strong> Found essentially no significant effect on wages or unemployment for native workers, even for low-skilled demographics. Miami's labor market absorbed the influx rapidly.</li>
+                    <li><strong>The Debate (George Borjas 2017):</strong> Argued that if you narrowly zoom in on the sub-demographic of high-school dropouts, there was a <span class="negative">negative short-run impact</span> — a 3 to 4 percent wage drop for that specific group.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: More Broadly -->
+        <div class="slide" data-slide="10">
+            <div class="slide-content">
+                <h2>More Broadly</h2>
+                <ul>
+                    <li>Borjas used the historical patterns of immigration to predict immigration in different cities and their impact on wages.</li>
+                    <li>His paper is estimating the <strong>short-run</strong> impact.</li>
+                </ul>
+                <blockquote>
+                    "The assumption of a constant capital stock implies that the resulting wage consequences should be interpreted as short-run impacts. Over time… changes in factor prices will fuel adjustments in the capital stock that attenuate the wage effects."
+                </blockquote>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Short Run vs Long Run -->
+        <div class="slide" data-slide="11">
+            <div class="slide-content">
+                <h2>Borjas: Short Run Effect</h2>
+                <ul>
+                    <li>Borjas finds a 10% increase in labor supply for a given education level decreases wages in that group by 3–4%.</li>
+                    <li>In the long run, businesses invest, capital expands, and the economy grows to match the larger population.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Long run: complement vs substitute -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Long Run</h2>
+                <ul>
+                    <li>Once capital has expanded to absorb the larger workforce, the long-run wage impact depends on a key question: is immigrant labor a <strong>complement</strong> or a <strong>substitute</strong> to native labor?</li>
+                    <li><strong>If substitute:</strong> immigrants and native workers compete for the same jobs — wages for natives are permanently lower.</li>
+                    <li><strong>If complement:</strong> immigrants and native workers do different tasks, each making the other more productive — wages for natives rise.</li>
+                    <li>Let's look at the evidence.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Section 3 -->
+        <div class="slide slide--section" data-slide="12">
+            <div class="slide-content" style="text-align:center;">
+                <div class="section-number">Section 3</div>
+                <div class="section-title">Research Papers and<br>Findings on Restrictions</div>
+            </div>
+        </div>
+
+        <!-- Chinese Exclusion — Methods (1882, chronologically first) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Long, Medici, Qian, Tabellini 2024</span>
+                <h2>The Chinese Exclusion Act — Methods</h2>
+                <ul>
+                    <li>Question: Did removing Chinese workers actually help white workers — or hurt everyone?</li>
+                    <li>The 1882 Chinese Exclusion Act hit different counties very differently depending on how many Chinese workers lived there before the ban.</li>
+                    <li><strong>The research strategy:</strong> Compare counties with many Chinese workers before 1882 to counties with few — before and after the Act. The timing of a federal law is not driven by any one county's economic conditions, making this a clean natural experiment.</li>
+                    <li>As a check, they ran the same analysis on eastern states (where few Chinese lived) — and found nothing. This "placebo" test confirms the results are real.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Chinese Exclusion — Findings -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Long, Medici, Qian, Tabellini 2024</span>
+                <h2>The Chinese Exclusion Act — Findings</h2>
+                <ul>
+                    <li>Removing Chinese workers did not help white workers — it hurt them too.</li>
+                </ul>
+                <div class="stat-grid">
+                    <div class="stat-card"><div class="stat-value">−62%</div><div class="stat-label">Manufacturing Output Growth</div></div>
+                    <div class="stat-card"><div class="stat-value">−54–69%</div><div class="stat-label">Manufacturing Establishments Growth</div></div>
+                    <div class="stat-card"><div class="stat-value">−28%</div><div class="stat-label">White Male Labor Supply Growth</div></div>
+                </div>
+                <ul style="margin-top: 1rem;">
+                    <li>White workers did <strong>not</strong> take the jobs Chinese workers left. The businesses that relied on Chinese labor grew much more slowly — and native workers' job prospects declined alongside them.</li>
+                    <li>The Act slowed economic growth across the 8 western states for at least 60 years.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tabellini — Methods (1910–1930) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Tabellini 2020</span>
+                <h2>Gifts of the Immigrants, Woes of the Natives — Methods</h2>
+                <ul>
+                    <li>Question: Did immigrants in the early 1900s actually cause economic and political change, or did they just happen to move to places that were already changing?</li>
+                    <li>The Immigration Acts of 1921 and 1924 imposed strict country-by-country quotas, sharply cutting immigration from some places but not others — for political reasons unrelated to any particular city's conditions.</li>
+                    <li>Combined with the fact that immigrants follow earlier waves of their own nationality to specific cities, this lets researchers predict which cities received more or fewer immigrants for reasons outside local economic trends.</li>
+                    <li>Study covers 180 US cities from 1910 to 1930.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tabellini — Findings -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Tabellini 2020</span>
+                <h2>Gifts of the Immigrants, Woes of the Natives — Findings</h2>
+                <ul>
+                    <li><strong>Economically:</strong> For every 10 immigrants who arrived, 2 additional native workers found employment. Native workers also moved into better-paying occupations and manufacturing output rose.</li>
+                    <li><strong>Politically:</strong> Despite those gains, the same cities elected more conservative politicians, cut public spending (especially on education), and their representatives were more likely to vote for further immigration restrictions.</li>
+                    <li>The backlash was not driven by economic competition — it was driven by cultural and religious differences between immigrants and native-born residents.</li>
+                    <li>Immigration was good for people's wallets and bad for political tolerance — at the same time.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 17: Bracero — Methods -->
+        <div class="slide" data-slide="17">
+            <div class="slide-content">
+                <span class="paper-tag">Clemens, Lewis, Postel 2018</span>
+                <h2>The Bracero Exclusion — Methods</h2>
+                <ul>
+                    <li>Question: If we kick out half a million foreign farm workers, do American farm workers get better pay and more jobs?</li>
+                    <li>In 1965, the US government abruptly ended the Bracero Program — removing nearly 500,000 Mexican seasonal farm workers in one stroke.</li>
+                    <li><strong>The research strategy:</strong> Some states had many bracero workers before the ban; others had almost none. This geographic variation — driven by where braceros historically worked, not by current labor conditions — lets researchers compare what happened in heavily exposed states vs. lightly exposed ones.</li>
+                    <li>Researchers used original government archives to build the first complete map of where braceros worked, state by state.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 18: Bracero — Findings -->
+        <div class="slide" data-slide="18">
+            <div class="slide-content">
+                <span class="paper-tag">Clemens, Lewis, Postel 2018</span>
+                <h2>The Bracero Exclusion — Findings</h2>
+                <ul>
+                    <li>Removing the braceros did <strong>not</strong> raise wages or employment for American farm workers — even in states that lost the most workers.</li>
+                    <li>Instead, farms responded in two ways:
+                        <ul style="margin-top: 12px;">
+                            <li><strong>Mechanized:</strong> They bought machines to replace the hand-labor that braceros had done.</li>
+                            <li><strong>Changed crops:</strong> They switched to crops that required less labor.</li>
+                        </ul>
+                    </li>
+                    <li>The jobs did not transfer to American workers — they simply disappeared.</li>
+                    <li>Restricting immigration to protect workers can backfire when businesses adapt in ways that eliminate the jobs entirely.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 19: H-2B — Methods -->
+        <div class="slide" data-slide="19">
+            <div class="slide-content">
+                <span class="paper-tag">Clemens &amp; Lewis 2022</span>
+                <h2>The H-2B Lottery — Methods</h2>
+                <ul>
+                    <li>Question: What happens to a business when it gets — or doesn't get — low-skill immigrant workers?</li>
+                    <li>The US caps the number of H-2B visas (seasonal, non-agricultural low-skill workers) each year. When applications exceed the cap, the government runs a <strong>literal lottery</strong> to decide which businesses win visas.</li>
+                    <li>This lottery is as close to a randomized experiment as economics gets: winning or losing is purely by chance, not because of anything special about the firm.</li>
+                    <li>The researchers surveyed firms that entered the lottery in 2021 and 2022, comparing lottery winners to losers.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 20: H-2B — Findings -->
+        <div class="slide" data-slide="20">
+            <div class="slide-content">
+                <span class="paper-tag">Clemens &amp; Lewis 2022</span>
+                <h2>The H-2B Lottery — Findings</h2>
+                <ul>
+                    <li>Firms that won the lottery and received immigrant workers significantly increased production, investment, and profits.</li>
+                    <li>Firms that lost the lottery — and had to operate without those workers — produced less and earned less.</li>
+                    <li>Crucially: winning the lottery did <strong>not</strong> push out American workers. Native employment was unchanged or slightly higher at winning firms, particularly in rural areas.</li>
+                    <li>These immigrant workers and American workers were doing different tasks — they complemented each other rather than competing.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 21: Innovation — Methods -->
+        <div class="slide" data-slide="21">
+            <div class="slide-content">
+                <span class="paper-tag">Burchardi, Chaney, Hassan, Tarquinio, Terry 2020</span>
+                <h2>Immigration, Innovation, and Growth — Methods</h2>
+                <ul>
+                    <li>Question: Does immigration actually cause more innovation, or do immigrants just happen to move to already-innovative places?</li>
+                    <li>Immigrants cluster near earlier waves of their own nationality. Using 130 years of migration records, researchers build a prediction of which counties should receive immigrants from which countries — based purely on deep historical patterns, not on what's happening economically today.</li>
+                    <li>They then combine that predicted ancestry mix with recent national flows from each country (e.g. more people leaving India overall) to predict immigration into each county.</li>
+                    <li>Because the prediction is based on century-old settlement patterns rather than current conditions, any relationship with innovation is likely causal.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 22: Innovation — Findings -->
+        <div class="slide" data-slide="22">
+            <div class="slide-content">
+                <span class="paper-tag">Burchardi, Chaney, Hassan, Tarquinio, Terry 2020</span>
+                <h2>Immigration, Innovation, and Growth — Findings</h2>
+                <ul>
+                    <li>Immigration causally increases innovation: more immigrants in a county means more patents filed by local companies.</li>
+                    <li>It also raises wages for native-born workers — not just immigrants.</li>
+                </ul>
+                <div class="stat-grid">
+                    <div class="stat-card"><div class="stat-value">+21%</div><div class="stat-label">More local patenting per 10,000 immigrants</div></div>
+                    <div class="stat-card"><div class="stat-value">+$290/yr</div><div class="stat-label">Added to native wages per county</div></div>
+                </div>
+                <ul style="margin-top: 1rem;">
+                    <li>Using a structural model, the authors estimate that if immigration had stopped after 1965, there would have been roughly <span class="negative">8% less innovation</span> and <span class="negative">5% lower wages</span> for American workers today — though these figures depend on model assumptions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Effect on Prices -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Effect on Prices</h2>
+                <ul>
+                    <li>Immigration increases demand for goods and services — but it also expands the workforce that produces them. In most markets, the supply-side expansion keeps pace, and prices are broadly unaffected or fall.</li>
+                    <li><strong>Housing is different.</strong> The supply of housing cannot expand as quickly as the population — construction takes time, land is constrained, and zoning restricts new building.</li>
+                    <li>This raises an important question: does immigration drive up housing prices by adding demand that supply cannot quickly meet?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Howard, Wang, Zhang 2024: Methods -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Howard, Wang &amp; Zhang 2024</span>
+                <h2>Cracking Down, Pricing Up — Methods</h2>
+                <ul>
+                    <li>Question: What happens to housing construction and home prices when immigration enforcement removes undocumented construction workers?</li>
+                    <li>The federal <strong>Secure Communities</strong> program rolled out county by county between 2008 and 2013, eventually deporting over 300,000 undocumented immigrants.</li>
+                    <li>Because the rollout was staggered across counties at different times — not driven by local housing conditions — researchers can compare counties before and after enforcement arrived, isolating the causal effect on construction labor and housing.</li>
+                    <li>Construction is one of the largest employers of undocumented workers, making this a direct test of what deportation does to housing supply.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Howard, Wang, Zhang 2024: Findings -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Howard, Wang &amp; Zhang 2024</span>
+                <h2>Cracking Down, Pricing Up — Findings</h2>
+                <ul>
+                    <li>Deportations reduced the construction workforce — and domestic workers did <strong>not</strong> fill the gap. Native-born construction workers also lost jobs and hours.</li>
+                </ul>
+                <div class="stat-grid" style="margin: 1rem 0;">
+                    <div class="stat-card"><div class="stat-value">−2,578</div><div class="stat-label">Fewer housing units permitted (per 500k-resident county, 3 years after)</div></div>
+                    <div class="stat-card"><div class="stat-value">+18%</div><div class="stat-label">New construction price increase (quality-adjusted, 3 years after)</div></div>
+                    <div class="stat-card"><div class="stat-value">+10%</div><div class="stat-label">Existing home price increase (3 years after)</div></div>
+                </div>
+                <ul>
+                    <li>Any short-term price drop from fewer residents demanding housing was brief — within two years, supply-side price increases dominated everywhere.</li>
+                    <li>Deportations made the housing crisis <strong>worse</strong>, not better.</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- SLIDE 19: NAS Approach -->
+        <div class="slide" data-slide="19">
+            <div class="slide-content">
+                <h2>The NAS Approach to Fiscal Impact</h2>
+                <ul>
+                    <li>In 2016, the National Academies of Sciences was commissioned to produce a comprehensive estimate of the fiscal impact of immigration on the federal government.</li>
+                    <li>They counted what immigrants pay in taxes minus what they use in services.</li>
+                    <li><strong>Overall finding:</strong> The average immigrant reduces the deficit — a net fiscal positive.</li>
+                    <li><strong>But:</strong> Low-education immigrants appear to be a net fiscal cost of <span class="negative">−$109,000</span> in present value over their lifetime.</li>
+                    <li>What the NAS accounting omits: when a firm hires an immigrant worker, it also invests in more capital — and the profits from that capital generate tax revenue. None of that is credited to the immigrant.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE: Clemens correction -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Clemens 2022</span>
+                <h2>The Fiscal Effect: Adding the Missing Tax</h2>
+                <ul>
+                    <li>Clemens adds one correction: include the taxes paid on capital profits that immigrant labor makes possible.</li>
+                    <li>This flips the result for low-education immigrants — from a cost to a benefit:</li>
+                </ul>
+                <div class="stat-grid" style="margin: 1.5rem 0;">
+                    <div class="stat-card" style="border-color: rgba(244,63,94,0.3);">
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">NAS estimate (low-education immigrant)</div>
+                        <div class="stat-value" style="color: var(--accent-rose);">−$109,000</div>
+                        <div class="stat-label">Net fiscal cost (lifetime, present value)</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(16,185,129,0.3);">
+                        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0.5rem;">Corrected estimate (Clemens)</div>
+                        <div class="stat-value" style="color: var(--accent-emerald);">+$128,000</div>
+                        <div class="stat-label">Net fiscal benefit to all other taxpayers</div>
+                    </div>
+                </div>
+                <ul>
+                    <li>The overall average immigrant's positive fiscal impact is <strong>3.2× larger</strong> once capital taxes are included.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 21: CBO -->
+        <div class="slide" data-slide="21">
+            <div class="slide-content">
+                <span class="paper-tag">CBO, July 2024</span>
+                <h2>The Immigration Surge and the Federal Budget</h2>
+                <ul>
+                    <li>The Congressional Budget Office estimated the 2021–2026 immigration surge will <strong>reduce federal deficits by $900 billion</strong> over the next decade (2024–2034).</li>
+                    <li><strong>$1.2 trillion</strong> in additional federal revenue (income and payroll taxes).</li>
+                    <li><strong>$0.3 trillion</strong> in additional federal outlays (mandatory programs and interest).</li>
+                    <li>Net effect: immigration surge <span class="highlight">improves</span> the fiscal outlook.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Answer slide -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Gains to Immigrants Are Enormous</h2>
+                <p style="font-size:1.15rem; color:var(--text-secondary); margin-bottom:1.5rem;">Immigrants come here because America is a great country — a place of extraordinary opportunity. Coming here makes their lives dramatically better.</p>
+                <div class="stat-grid" style="grid-template-columns: 1fr; max-width:420px; margin-bottom:1.5rem;">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color:var(--accent-cyan);">10×+</div>
+                        <div class="stat-label">How much more an identical worker earns in the US compared to countries like Haiti or Nigeria</div>
+                    </div>
+                </div>
+                <p style="font-size:1.05rem; color:var(--text-secondary);">The gains to the immigrant vastly exceed any cost or benefit to us. Deportation doesn't just hurt our economy — it takes away a life-changing opportunity from people who came here because America works.</p>
+                <div class="paper-tag" style="margin-top:1rem;">Clemens (2011) — "Trillion-Dollar Bills on the Sidewalk?" <em>Journal of Economic Perspectives</em></div>
+            </div>
+        </div>
+
+        <!-- Immigration Conclusion -->
+        <div class="slide slide--conclusion">
+            <div class="slide-content">
+                <h2>Conclusion: Immigration</h2>
+                <div class="conclusion-items">
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon info-bg">🏛️</div>
+                        <div class="conclusion-text">In the long run, immigrant and native labor are <strong>complements, not substitutes</strong> — each makes the other more productive.</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon warn-bg">⚠️</div>
+                        <div class="conclusion-text"><strong>First few years after a deportation surge:</strong> Wages may rise slightly and housing prices may fall — as fewer workers compete for jobs and fewer residents demand housing.</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon" style="background: rgba(244,63,94,0.12); font-size:1.5rem;">📉</div>
+                        <div class="conclusion-text"><strong>After those few years, these reverse.</strong> The long-run effect is lower wages, higher housing prices, less innovation, and slower growth.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- PART II: TRADE / TARIFFS                              -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+
+        <!-- SLIDE 23: Section — Tariffs -->
+        <div class="slide slide--section" data-slide="23">
+            <div class="slide-content" style="text-align:center;">
+                <div class="section-number">Part II</div>
+                <div class="section-title">Trade Restrictions:<br>The Case of Tariffs</div>
+            </div>
+        </div>
+
+        <!-- Context slide -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>A Personal Note on Tariffs</h2>
+                <ul>
+                    <li>I came to economics through activism — specifically the Jubilee 2000 campaign, which fought to cancel the debts of the poorest countries.</li>
+                    <li>Part of that fight was opposing the IMF's practice of forcing developing countries to drop their tariffs as a condition of receiving loans — what economists call "structural adjustment."</li>
+                    <li>So I need to be clear: <strong>I am not against tariffs in principle.</strong> They can be a legitimate tool of economic policy.</li>
+                    <li>What I am against is the specific way the Trump tariffs are being used — for reasons I'll explain.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roadmap: reasons to use tariffs (none highlighted) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why Do Countries Use Tariffs?</h2>
+                <ul style="list-style:none; padding:0;">
+                    <li class="roadmap-item"><span class="label">Industrial Policy</span> — Protecting and encouraging specific domestic industries.</li>
+                    <li class="roadmap-item"><span class="label">Revenue</span> — Generating income for the government.</li>
+                    <li class="roadmap-item"><span class="label">Negotiations</span> — Using tariffs as leverage in trade deals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Roadmap recap: Industrial Policy highlighted -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why Do Countries Use Tariffs?</h2>
+                <ul style="list-style:none; padding:0;">
+                    <li class="roadmap-item active"><span class="label">Industrial Policy</span> — Protecting and encouraging specific domestic industries.</li>
+                    <li class="roadmap-item"><span class="label">Revenue</span> — Generating income for the government.</li>
+                    <li class="roadmap-item"><span class="label">Negotiations</span> — Using tariffs as leverage in trade deals.</li>
+
+                </ul>
+            </div>
+        </div>
+
+        <!-- Comparative Advantage -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Comparative Advantage</h2>
+                <ul>
+                    <li>Since David Ricardo, we have known that every country gains from trade if each specializes in what it produces most efficiently relative to others — its <strong>comparative advantage</strong>.</li>
+                    <li>Free trade produces these static efficiency gains. This is not seriously disputed.</li>
+                    <li>But countries may not want to stay where their comparative advantage currently lies.</li>
+                    <li>A developing country with a comparative advantage in agriculture and resource extraction faces a problem: those sectors tend to offer low wages, limited technology spillovers, and little long-run growth.</li>
+                    <li>They may want to <em>change</em> their comparative advantage — to move into industry, manufacturing, and technology. That takes time and protection while domestic industries develop.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Industrial development -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Industrial Development</h2>
+                <ul>
+                    <li>Developing countries often can't compete with established foreign industries on day one — costs are higher, productivity is lower, and the technology gap is real.</li>
+                    <li>A targeted tariff can give a domestic industry time to grow, learn, and become competitive — what economists call the <strong>infant industry argument</strong>.</li>
+                    <li>This is how South Korea, Taiwan, and Japan built their industrial bases. It's also how the early United States protected its own manufacturing from British competition.</li>
+                    <li>The IMF forcing poor countries to drop these protections prematurely — before their industries could develop — is what many economists and activists criticized.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Industrial development — does it apply to the US? -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Industrial Development — Does It Apply to the US?</h2>
+                <ul>
+                    <li>For a developed economy like the US, the infant industry argument largely doesn't apply — we already have mature, competitive industries.</li>
+                    <li>When the US wants to enter a new high-tech field — like semiconductors — <strong>subsidies are generally a better tool than tariffs.</strong></li>
+                    <li>Why? Tariffs protect by raising the cost of the imported good. But every downstream industry that <em>uses</em> that good — car makers, construction firms, appliance manufacturers — pays more too.</li>
+                    <li>A tariff on steel protects steelmakers. It taxes everyone who buys steel.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Heterogeneity in GDP: tariff reductions -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Impact of Tariff Reductions on GDP per Capita</h2>
+                <div class="image-container">
+                    <img src="assets/heterogeneity_gdp_tariffs.png" alt="Heterogeneity in GDP per capita following tariff reductions">
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem; text-align: center;">Manufacturing countries (right) benefit from free trade. Non-manufacturing countries (left) may see negative impacts — suggesting a role for protection in early development.</p>
+            </div>
+        </div>
+
+        <!-- Steel tariffs case study -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="paper-tag">Flaaen &amp; Pierce, Federal Reserve 2019</span>
+                <h2>Case Study: Steel Tariffs (2018)</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">The Policy: 25% Tariff on Imported Steel</p>
+                <div class="stat-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="stat-card" style="border-color: rgba(16,185,129,0.3);">
+                        <div style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem;">Steel Producers</div>
+                        <div class="stat-value" style="color: var(--accent-emerald);">+1,000</div>
+                        <div class="stat-label">Jobs Created</div>
+                    </div>
+                    <div class="stat-card" style="border-color: rgba(244,63,94,0.3);">
+                        <div style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem;">Steel Users</div>
+                        <div class="stat-value" style="color: var(--accent-rose);">−75,000</div>
+                        <div class="stat-label">Jobs Lost</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Targeted industrial tariffs -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Tariffs for Industrial Policy Must Be Carefully Targeted</h2>
+                <ul>
+                    <li>You need a <strong>specific reason</strong> you can develop a comparative advantage — economies of scale, learning-by-doing, spillovers — not just a desire to have the industry.</li>
+                    <li>Must target <strong>final goods</strong>, not inputs that raise costs across the whole economy.</li>
+                    <li><strong>Time-limited</strong> — long enough for firms to invest, but with a sunset. Permanent protection breeds complacency.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Video: Trump on childcare -->
+        <div class="slide">
+            <div class="slide-content" style="display:flex; flex-direction:column; align-items:center; gap: 1.5rem;">
+                <video controls style="max-width: 100%; max-height: 65vh; border-radius: 12px; box-shadow: var(--img-shadow);">
+                    <source src="assets/Trump-Childcare-Trim.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Misplaced tariffs -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Cost of Misplaced Tariffs</h2>
+                <ul>
+                    <li>Every misplaced tariff forces us to dedicate economic resources — workers, capital, land — to producing something we could import cheaply.</li>
+                    <li>Those resources are no longer available for the things we actually do well.</li>
+                    <li>This is not just inefficiency. It is a real reduction in living standards — less of everything, for everyone.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bastiat: Petition of the Candlemakers -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Petition of the Candlemakers — Frédéric Bastiat, 1845</h2>
+                <blockquote style="font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.8; margin-bottom: 1.5rem;">
+                    "We are suffering from the ruinous competition of a foreign rival who apparently works under conditions so far superior to our own for the production of light that he is flooding the domestic market with it at an incredibly low price... This rival is none other than the sun."
+                </blockquote>
+                <p style="color: var(--text-secondary);">A satirical argument for tariffs on sunlight to protect candle-makers from unfair foreign competition.</p>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Bastiat's point: protecting an industry from cheaper competition always sounds reasonable to the industry being protected. The costs fall on everyone else.</p>
+            </div>
+        </div>
+
+
+        <!-- Roadmap recap: Revenue highlighted -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why Do Countries Use Tariffs?</h2>
+                <ul style="list-style:none; padding:0;">
+                    <li class="roadmap-item done"><span class="label">Industrial Policy</span> — Protecting and encouraging specific domestic industries.</li>
+                    <li class="roadmap-item active"><span class="label">Revenue</span> — Generating income for the government.</li>
+                    <li class="roadmap-item"><span class="label">Negotiations</span> — Using tariffs as leverage in trade deals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Revenue: not free money -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Tariffs for Revenue: Not Free Money</h2>
+                <ul>
+                    <li>Tariffs are paid by domestic buyers — importers, manufacturers, consumers. Studies find <span class="negative">&gt;95%</span> of the cost falls on Americans, not foreign exporters.</li>
+                    <li>To judge tariffs as a revenue source, we need to ask: how efficient is this compared to other taxes? Which taxes do the least damage to economic growth?</li>
+                    <li>The goal is to raise revenue while minimizing the drag on GDP.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Revenue: square of the rate -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>How Efficient Taxes Work</h2>
+                <ul>
+                    <li>Damage rises with the <strong>square of the rate</strong> — a 10% tariff is four times more damaging than a 5% one.</li>
+                    <li>For revenue: you want a <strong>wide base, low rates</strong>.</li>
+                    <li>Income taxes: broad base, modest behavioral distortion — efficient. Tariffs: narrow base (trade), high rates, large distortions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Revenue: tariffs uniquely distortionary -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Tariffs Are Uniquely Distortionary</h2>
+                <ul>
+                    <li>Most taxes create one distortion. Tariffs create <strong>two</strong>: they change what consumers buy <em>and</em> what domestic producers make.</li>
+                    <li>Two wedges, two sources of waste — making tariffs roughly <strong>twice as distortionary</strong> as a tax raising the same revenue.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tariff interactive diagram -->
+        <div class="slide">
+            <div class="slide-content" style="padding: 0.75rem 1.25rem; display:flex; flex-direction:column; gap:0.5rem; height:100%;">
+                <h2 style="margin-bottom:0;">Tariffs: Gains from Trade &amp; Deadweight Loss</h2>
+                <div style="display:flex; gap:1.25rem; align-items:flex-start; flex:1; min-height:0;">
+                    <!-- Controls -->
+                    <div style="display:flex; flex-direction:column; gap:1rem; min-width:200px; padding:1rem; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px;">
+                        <div>
+                            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:0.5rem;">Trade Policy</div>
+                            <label style="font-size:0.85rem; color:var(--text-secondary); display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <span>Tariff Rate</span>
+                                <span id="ti-tariff-val" style="font-weight:700; color:var(--accent-cyan);">$0</span>
+                            </label>
+                            <input type="range" id="ti-tariff" min="0" max="35" value="0" style="width:100%; accent-color:var(--accent-cyan);">
+                        </div>
+                        <div>
+                            <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:var(--text-secondary); cursor:pointer; user-select:none;">
+                                <input type="checkbox" id="ti-autarky" style="width:16px; height:16px; accent-color:var(--accent-amber); cursor:pointer;">
+                                <span>Autarky (no trade)</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; color:var(--text-secondary); cursor:pointer; user-select:none; margin-bottom:4px;">
+                                <input type="checkbox" id="ti-show-tax" style="width:16px; height:16px; accent-color:#a78bfa; cursor:pointer;">
+                                <span>Show domestic tax (S+T)</span>
+                            </label>
+                            <div id="ti-tax-controls" style="display:none; margin-top:4px;">
+                                <label style="font-size:0.85rem; color:var(--text-secondary); display:flex; justify-content:space-between; margin-bottom:4px;">
+                                    <span>Tax rate</span>
+                                    <span id="ti-tax-val" style="font-weight:700; color:#a78bfa;">$0</span>
+                                </label>
+                                <input type="range" id="ti-tax" min="0" max="35" value="10" style="width:100%; accent-color:#a78bfa;">
+                            </div>
+                        </div>
+                        <!-- Legend -->
+                        <div style="display:flex; flex-direction:column; gap:6px; margin-top:0.5rem;">
+                            <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:2px;">Legend</div>
+                            <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary);">
+                                <div style="width:12px; height:12px; border-radius:2px; background:rgba(16,185,129,0.35); border:1.5px solid #10b981; flex-shrink:0;"></div> Consumer Surplus
+                            </div>
+                            <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary);">
+                                <div style="width:12px; height:12px; border-radius:2px; background:rgba(76,141,255,0.35); border:1.5px solid #4c8dff; flex-shrink:0;"></div> Producer Surplus
+                            </div>
+                            <div id="ti-legend-rev" style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary);">
+                                <div style="width:12px; height:12px; border-radius:2px; background:rgba(245,158,11,0.4); border:1.5px solid #f59e0b; flex-shrink:0;"></div> <span id="ti-legend-rev-label">Tariff Revenue</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary);">
+                                <div style="width:12px; height:12px; border-radius:2px; background:rgba(239,68,68,0.4); border:1.5px solid #ef4444; flex-shrink:0;"></div> Deadweight Loss
+                            </div>
+                            <div id="ti-tax-legend" style="display:none; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-secondary);">
+                                <div style="width:12px; height:12px; border-radius:2px; background:rgba(167,139,250,0.3); border:1.5px solid #a78bfa; flex-shrink:0;"></div> S+T curve / Tax DWL
+                            </div>
+                        </div>
+                        <!-- Stats -->
+                        <div style="border-top:1px solid var(--border-subtle); padding-top:0.75rem; display:flex; flex-direction:column; gap:4px;">
+                            <div id="ti-gains-label" style="font-size:0.8rem; font-weight:700; color:var(--accent-green); margin-bottom:2px;"></div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:2px 0;">
+                                <span style="color:var(--text-muted);">Total Welfare</span>
+                                <span id="ti-stat-total" style="font-weight:700; color:var(--text-primary);"></span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:2px 0;">
+                                <span id="ti-stat-rev-label" style="color:var(--text-muted);">Tariff Revenue</span>
+                                <span id="ti-stat-rev" style="font-weight:700; color:#f59e0b;"></span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:2px 0;">
+                                <span style="color:var(--text-muted);">Deadweight Loss</span>
+                                <span id="ti-stat-dwl" style="font-weight:700; color:#ef4444;"></span>
+                            </div>
+                            <div id="ti-stat-taxdwl-row" style="display:none; justify-content:space-between; font-size:0.8rem; padding:2px 0;">
+                                <span style="color:var(--text-muted);">Tax DWL</span>
+                                <span id="ti-stat-taxdwl" style="font-weight:700; color:#a78bfa;"></span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:2px 0;">
+                                <span style="color:var(--text-muted);">Imports</span>
+                                <span id="ti-stat-imports" style="font-weight:700; color:var(--text-primary);"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Canvas -->
+                    <div style="flex:1; position:relative; min-height:0; height:100%;">
+                        <canvas id="ti-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        (function() {
+            const canvas = document.getElementById('ti-canvas');
+            const ctx = canvas.getContext('2d');
+            const tariffSlider = document.getElementById('ti-tariff');
+            const tariffVal = document.getElementById('ti-tariff-val');
+            const autarkyCheck = document.getElementById('ti-autarky');
+            const showTaxCheck = document.getElementById('ti-show-tax');
+            const taxControls = document.getElementById('ti-tax-controls');
+            const taxSlider = document.getElementById('ti-tax');
+            const taxValEl = document.getElementById('ti-tax-val');
+            const taxLegend = document.getElementById('ti-tax-legend');
+            const statTotal = document.getElementById('ti-stat-total');
+            const statRev = document.getElementById('ti-stat-rev');
+            const statRevLabel = document.getElementById('ti-stat-rev-label');
+            const statDwl = document.getElementById('ti-stat-dwl');
+            const statTaxDwlRow = document.getElementById('ti-stat-taxdwl-row');
+            const statTaxDwl = document.getElementById('ti-stat-taxdwl');
+            const statImports = document.getElementById('ti-stat-imports');
+            const gainsLabel = document.getElementById('ti-gains-label');
+            const legendRevLabel = document.getElementById('ti-legend-rev-label');
+
+            // Fixed market params
+            const D_INT = 100, D_SLOPE = 1.0, S_INT = 10, S_SLOPE = 1.0, PW = 30;
+            const pad = { top: 30, right: 30, bottom: 35, left: 50 };
+
+            let tariff = 0, autarky = false, showTax = false, taxRate = 10;
+
+            showTaxCheck.addEventListener('change', () => {
+                showTax = showTaxCheck.checked;
+                taxControls.style.display = showTax ? 'block' : 'none';
+                taxLegend.style.display = showTax ? 'flex' : 'none';
+                draw();
+            });
+            taxSlider.addEventListener('input', () => {
+                taxRate = parseFloat(taxSlider.value);
+                taxValEl.textContent = '$' + taxRate;
+                draw();
+            });
+
+            function demandQ(p) { return Math.max(0, (D_INT - p) / D_SLOPE); }
+            function supplyQ(p) { return Math.max(0, (p - S_INT) / S_SLOPE); }
+            const autarkyQ = (D_INT - S_INT) / (S_SLOPE + D_SLOPE);
+            const autarkyP = S_INT + S_SLOPE * autarkyQ;
+
+            tariffSlider.addEventListener('input', () => {
+                tariff = parseFloat(tariffSlider.value);
+                tariffVal.textContent = '$' + tariff;
+                draw();
+            });
+            autarkyCheck.addEventListener('change', () => {
+                autarky = autarkyCheck.checked;
+                tariffSlider.disabled = autarky;
+                draw();
+            });
+
+            function resize() {
+                const parent = canvas.parentElement;
+                canvas.width = parent.clientWidth;
+                canvas.height = parent.clientHeight;
+            }
+
+            function cx(q, maxQ, w) { return pad.left + (q / maxQ) * (w - pad.left - pad.right); }
+            function cy(p, maxP, h) { return h - pad.bottom - (p / maxP) * (h - pad.top - pad.bottom); }
+
+            function draw() {
+                resize();
+                const w = canvas.width, h = canvas.height;
+                ctx.clearRect(0, 0, w, h);
+
+                const maxQ = demandQ(0) * 1.05;
+                const maxP = D_INT * 1.05;
+                const X = q => cx(q, maxQ, w);
+                const Y = p => cy(p, maxP, h);
+
+                function fill(pts, color) {
+                    if (pts.length < 3) return;
+                    ctx.beginPath();
+                    ctx.moveTo(X(pts[0][0]), Y(pts[0][1]));
+                    for (let i = 1; i < pts.length; i++) ctx.lineTo(X(pts[i][0]), Y(pts[i][1]));
+                    ctx.closePath();
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                }
+                function line(x1, y1, x2, y2, color, lw=1.5, dash=[]) {
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+                    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]);
+                }
+                function txt(text, x, y, align='center', color='#94a3b8', fnt='11px Inter') {
+                    ctx.fillStyle = color; ctx.font = fnt; ctx.textAlign = align; ctx.fillText(text, x, y);
+                }
+
+                // Axes
+                line(pad.left, h - pad.bottom, w - pad.right, h - pad.bottom, '#4b5563', 1.5);
+                line(pad.left, h - pad.bottom, pad.left, pad.top, '#4b5563', 1.5);
+                txt('Quantity', w - pad.right, h - pad.bottom + 25, 'right', '#9ca3af');
+                txt('Price', pad.left, pad.top - 10, 'center', '#9ca3af');
+
+                // Demand line
+                line(X(0), Y(D_INT), X(demandQ(0)), Y(0), '#60a5fa', 2.5);
+                txt('D', X(demandQ(0)) + 12, Y(0) + 4, 'left', '#60a5fa', 'bold 13px Inter');
+
+                // Supply line
+                const sMaxQ = (maxP - S_INT) / S_SLOPE;
+                line(X(0), Y(S_INT), X(sMaxQ), Y(maxP), '#f87171', 2.5);
+                txt('S', X(sMaxQ) + 8, Y(maxP), 'left', '#f87171', 'bold 13px Inter');
+
+                // S+T line (supply shifted up by domestic tax) — shown in both autarky and trade modes
+                if (showTax && taxRate > 0) {
+                    const stInt = S_INT + taxRate;
+                    const stMaxQ = (maxP - stInt) / S_SLOPE;
+                    if (stMaxQ > 0) {
+                        line(X(0), Y(stInt), X(stMaxQ), Y(maxP), '#a78bfa', 2, [6,3]);
+                        txt('S+T', X(stMaxQ) + 8, Y(maxP) - 14, 'left', '#a78bfa', 'bold 12px Inter');
+                    }
+                }
+
+                if (autarky) {
+                    // Autarky base: shade CS + PS
+                    // When tax active, market shifts to S+T equilibrium
+                    const stEqQ_aut = showTax && taxRate > 0
+                        ? (D_INT - S_INT - taxRate) / (S_SLOPE + D_SLOPE) : autarkyQ;
+                    const stEqP_aut = showTax && taxRate > 0
+                        ? D_INT - D_SLOPE * stEqQ_aut : autarkyP;
+                    const taxActive = showTax && taxRate > 0 && stEqQ_aut < autarkyQ;
+
+                    // Price received by producers (on S curve) at the taxed equilibrium
+                    const sPriceAtEq = taxActive ? S_INT + S_SLOPE * stEqQ_aut : autarkyP;
+                    const psTop = taxActive ? sPriceAtEq : autarkyP;
+                    // Consumer surplus: triangle under D, above consumer price
+                    fill([[0, D_INT], [stEqQ_aut, stEqP_aut], [0, stEqP_aut]], 'rgba(16,185,129,0.25)');
+                    // Producer surplus: triangle above S, below producer price (sPriceAtEq)
+                    fill([[0, S_INT], [stEqQ_aut, psTop], [0, psTop]], 'rgba(76,141,255,0.25)');
+
+                    if (taxActive) {
+                        // Tax revenue rectangle: between producer price (S) and consumer price (S+T)
+                        fill([
+                            [0, sPriceAtEq], [stEqQ_aut, sPriceAtEq],
+                            [stEqQ_aut, stEqP_aut], [0, stEqP_aut]
+                        ], 'rgba(245,158,11,0.4)');
+                        // DWL triangle: full wedge from consumer price down to producer price,
+                        // between new quantity stEqQ_aut and old autarky quantity autarkyQ.
+                        // Vertices: top = (stEqQ_aut, stEqP_aut), bottom = (stEqQ_aut, sPriceAtEq),
+                        //           tip = (autarkyQ, autarkyP)
+                        fill([
+                            [stEqQ_aut, stEqP_aut],
+                            [stEqQ_aut, sPriceAtEq],
+                            [autarkyQ, autarkyP]
+                        ], 'rgba(167,139,250,0.35)');
+                        // Dashed line at old P*
+                        line(pad.left, Y(autarkyP), w - pad.right, Y(autarkyP), '#6b7280', 1, [5,4]);
+                        txt('P*', pad.left - 6, Y(autarkyP) + 4, 'right', '#9ca3af', '11px Inter');
+                        txt('Q*', X(autarkyQ), h - pad.bottom + 16, 'center', '#9ca3af');
+                        // New equilibrium lines
+                        line(pad.left, Y(stEqP_aut), w - pad.right, Y(stEqP_aut), '#e5e7eb', 2);
+                        line(X(stEqQ_aut), Y(stEqP_aut), X(stEqQ_aut), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        txt('P*+t', pad.left - 6, Y(stEqP_aut) + 4, 'right', '#e5e7eb', 'bold 11px Inter');
+                        txt('Q*+t', X(stEqQ_aut), h - pad.bottom + 16, 'center', '#9ca3af');
+                        drawPoint(stEqQ_aut, stEqP_aut, X, Y);
+
+                        const cs_t = 0.5 * (D_INT - stEqP_aut) * stEqQ_aut;
+                        const ps_t = 0.5 * (sPriceAtEq - S_INT) * stEqQ_aut;
+                        const taxRev = (stEqP_aut - sPriceAtEq) * stEqQ_aut;
+                        const taxDwlCalc = 0.5 * (autarkyQ - stEqQ_aut) * taxRate;
+                        statRevLabel.textContent = 'Tax Revenue';
+                        legendRevLabel.textContent = 'Tax Revenue';
+                        statTotal.textContent = (cs_t + ps_t + taxRev).toFixed(1);
+                        statRev.textContent = taxRev.toFixed(1);
+                        statDwl.textContent = taxDwlCalc.toFixed(1);
+                        statTaxDwlRow.style.display = 'none';
+                        statImports.textContent = '0';
+                        gainsLabel.textContent = '▼ Tax reduces domestic output';
+                        gainsLabel.style.color = '#a78bfa';
+                    } else {
+                        // Pure autarky, no tax
+                        line(pad.left, Y(autarkyP), w - pad.right, Y(autarkyP), '#e5e7eb', 1.5, [5,4]);
+                        line(X(autarkyQ), Y(autarkyP), X(autarkyQ), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        txt('P*', pad.left - 6, Y(autarkyP) + 4, 'right', '#e5e7eb', '11px Inter');
+                        txt('Q*', X(autarkyQ), h - pad.bottom + 16, 'center', '#9ca3af');
+                        const cs = 0.5 * (D_INT - autarkyP) * autarkyQ;
+                        const ps = 0.5 * (autarkyP - S_INT) * autarkyQ;
+                        statRevLabel.textContent = 'Revenue';
+                        legendRevLabel.textContent = 'Revenue';
+                        statTotal.textContent = (cs + ps).toFixed(1);
+                        statRev.textContent = '0';
+                        statDwl.textContent = '0';
+                        statTaxDwlRow.style.display = 'none';
+                        statImports.textContent = '0';
+                        gainsLabel.textContent = '';
+                        drawPoint(autarkyQ, autarkyP, X, Y);
+                    }
+                } else {
+                    const effP = PW + tariff;
+                    const prohibitive = effP >= autarkyP;
+
+                    // When tariff is prohibitive, the market clears at autarky — not at Pw+t.
+                    // Domestic consumers don't pay Pw+t; they just trade among themselves at P*.
+                    // Foreign consumers face Pw (no tariff), so they won't buy from domestic
+                    // producers at the higher domestic price — no exports either.
+                    const mktP = prohibitive ? autarkyP : effP;
+                    const mktQ = prohibitive ? autarkyQ : demandQ(effP);
+                    const mktQs = prohibitive ? autarkyQ : supplyQ(effP);
+                    const qs_w = supplyQ(PW);
+                    const qd_w = demandQ(PW);
+                    const imports = prohibitive ? 0 : Math.max(0, mktQ - mktQs);
+
+                    // CS area
+                    fill([[0, D_INT], [mktQ, mktP], [0, mktP]], 'rgba(16,185,129,0.28)');
+                    // PS area
+                    fill([[0, S_INT], [mktQs, mktP], [0, mktP]], 'rgba(76,141,255,0.28)');
+
+                    if (!prohibitive && tariff > 0) {
+                        // Revenue rect
+                        fill([[mktQs, PW], [mktQs, mktP], [mktQ, mktP], [mktQ, PW]], 'rgba(245,158,11,0.4)');
+                        // DWL triangles
+                        fill([[qs_w, PW], [mktQs, mktP], [mktQs, PW]], 'rgba(239,68,68,0.45)');
+                        fill([[mktQ, mktP], [qd_w, PW], [mktQ, PW]], 'rgba(239,68,68,0.45)');
+                        // World price dashed
+                        line(pad.left, Y(PW), w - pad.right, Y(PW), '#94a3b8', 1.5, [5,4]);
+                        txt('Pw', w - pad.right - 4, Y(PW) - 6, 'right', '#94a3b8', '11px Inter');
+                        // Tariff price solid
+                        line(pad.left, Y(mktP), w - pad.right, Y(mktP), '#e5e7eb', 2);
+                        txt('Pw+t', w - pad.right - 4, Y(mktP) - 6, 'right', '#f3f4f6', 'bold 11px Inter');
+                        line(X(mktQs), Y(mktP), X(mktQs), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        line(X(mktQ), Y(mktP), X(mktQ), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        line(X(qs_w), Y(PW), X(qs_w), h - pad.bottom, '#6b7280', 1, [2,3]);
+                        line(X(qd_w), Y(PW), X(qd_w), h - pad.bottom, '#6b7280', 1, [2,3]);
+                        txt('Qs', X(mktQs), h - pad.bottom + 16, 'center', '#9ca3af');
+                        txt('Qd', X(mktQ), h - pad.bottom + 16, 'center', '#9ca3af');
+                    } else if (prohibitive) {
+                        // Prohibitive tariff: show autarky equilibrium
+                        line(pad.left, Y(autarkyP), w - pad.right, Y(autarkyP), '#e5e7eb', 1.5, [5,4]);
+                        line(X(autarkyQ), Y(autarkyP), X(autarkyQ), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        txt('P*', pad.left - 6, Y(autarkyP) + 4, 'right', '#e5e7eb', '11px Inter');
+                        txt('Q*', X(autarkyQ), h - pad.bottom + 16, 'center', '#9ca3af');
+                        drawPoint(autarkyQ, autarkyP, X, Y);
+                    } else {
+                        // Free trade
+                        line(pad.left, Y(PW), w - pad.right, Y(PW), '#10b981', 2);
+                        txt('Pw (World Price)', w - pad.right - 4, Y(PW) - 6, 'right', '#10b981', 'bold 11px Inter');
+                        line(X(mktQs), Y(mktP), X(mktQs), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        line(X(mktQ), Y(mktP), X(mktQ), h - pad.bottom, '#6b7280', 1, [4,3]);
+                        txt('Qs', X(mktQs), h - pad.bottom + 16, 'center', '#9ca3af');
+                        txt('Qd', X(mktQ), h - pad.bottom + 16, 'center', '#9ca3af');
+                    }
+
+                    const cs = 0.5 * (D_INT - mktP) * mktQ;
+                    const ps = 0.5 * (mktP - S_INT) * mktQs;
+                    const rev = imports * tariff;
+                    const dwl = (!prohibitive && tariff > 0)
+                        ? 0.5 * (mktQs - qs_w) * tariff + 0.5 * (qd_w - mktQ) * tariff
+                        : 0;
+                    const total = cs + ps + rev;
+
+                    // S+T in trade mode: annotate tax DWL relative to autarky equilibrium
+                    let taxDwlTrade = 0;
+                    if (showTax && !prohibitive && taxRate > 0) {
+                        const stEqQ = (D_INT - S_INT - taxRate) / (S_SLOPE + D_SLOPE);
+                        const stEqP = D_INT - D_SLOPE * stEqQ;
+                        if (stEqQ < autarkyQ) {
+                            taxDwlTrade = 0.5 * (autarkyQ - stEqQ) * taxRate;
+                            fill([
+                                [stEqQ, stEqP],
+                                [autarkyQ, autarkyP],
+                                [stEqQ, autarkyP]
+                            ], 'rgba(167,139,250,0.25)');
+                            txt('Tax DWL', X(stEqQ + (autarkyQ - stEqQ)*0.5), Y(autarkyP) - 8, 'center', '#a78bfa', '10px Inter');
+                        }
+                    }
+
+                    statRevLabel.textContent = tariff > 0 ? 'Tariff Revenue' : 'Revenue';
+                    legendRevLabel.textContent = tariff > 0 ? 'Tariff Revenue' : 'Revenue';
+                    statTotal.textContent = total.toFixed(1);
+                    statRev.textContent = rev > 0 ? rev.toFixed(1) : '0';
+                    statDwl.textContent = dwl > 0 ? dwl.toFixed(1) : '0';
+                    if (showTax && taxDwlTrade > 0) {
+                        statTaxDwlRow.style.display = 'flex';
+                        statTaxDwl.textContent = taxDwlTrade.toFixed(1);
+                    } else {
+                        statTaxDwlRow.style.display = 'none';
+                    }
+                    statImports.textContent = imports.toFixed(1);
+
+                    if (prohibitive) {
+                        gainsLabel.textContent = '⚠ Tariff is prohibitive — autarky';
+                        gainsLabel.style.color = '#ef4444';
+                    } else if (tariff === 0) {
+                        gainsLabel.textContent = '↑ Gains from trade maximized';
+                        gainsLabel.style.color = '#10b981';
+                    } else {
+                        gainsLabel.textContent = '▼ Trade gains reduced by tariff';
+                        gainsLabel.style.color = '#f59e0b';
+                    }
+                }
+            }
+
+            function drawPoint(q, p, X, Y) {
+                ctx.beginPath();
+                ctx.arc(X(q), Y(p), 4, 0, Math.PI*2);
+                ctx.fillStyle = '#e5e7eb';
+                ctx.fill();
+            }
+
+            draw();
+            window.addEventListener('resize', draw);
+        })();
+        </script>
+
+        <!-- Revenue: developing vs US -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why I Opposed the IMF — And Why Trump Tariffs Are Different</h2>
+                <ul>
+                    <li>Developing countries: trade can be <strong>80% of GDP</strong>, with no functioning income tax. Port tariffs are often the only practical revenue source — the IMF demanding they drop them was premature.</li>
+                    <li>The US is different: trade is only <strong>~14% of GDP</strong>, we have a broad income tax base, and Trump's rates are so high the DWL dwarfs the revenue raised.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Projected Tariff Revenue image -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Projected Tariff Revenue (2025–2034)</h2>
+                <div class="image-container">
+                    <img src="assets/tariff_revenue_projection.png" alt="Projected Tariff Revenue">
+                </div>
+            </div>
+        </div>
+
+        <!-- Projected GDP Impact -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Projected GDP Impact</h2>
+                <ul>
+                    <li><strong>Yale Budget Lab:</strong> 1.1% reduction in real GDP growth for 2025.</li>
+                    <li><strong>Tax Foundation:</strong> Long-run GDP reduction of 0.8% (accounting for retaliation).</li>
+                    <li><strong>OECD:</strong> US growth slowing from 2.8% to 1.6% in 2025.</li>
+                    <li><strong>Penn Wharton Budget Model:</strong> Long-run cumulative GDP reduction of 6–8%.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Revenue vs Lost Growth image -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Cost of Tariffs: Revenue vs. Lost Growth</h2>
+                <div class="image-container">
+                    <img src="assets/tariff_impact_projection_2025_2034.png" alt="Tariff Revenue vs Lost Tax Revenue">
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Roadmap recap: Negotiations highlighted -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why Do Countries Use Tariffs?</h2>
+                <ul style="list-style:none; padding:0;">
+                    <li class="roadmap-item done"><span class="label">Industrial Policy</span> — Protecting and encouraging specific domestic industries.</li>
+                    <li class="roadmap-item done"><span class="label">Revenue</span> — Generating income for the government.</li>
+                    <li class="roadmap-item active"><span class="label">Negotiations</span> — Using tariffs as leverage in trade deals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Negotiations: explanation -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Tariffs as Negotiation</h2>
+                <ul>
+                    <li>We have seen how tariffs can harm the country implementing them. They do even more damage to the foreign countries whose exports they hit.</li>
+                    <li>This is a negative feature of tariffs — but it is also what gives them leverage. Each country wants to <em>keep</em> its own tariffs as a bargaining chip to get others to drop theirs.</li>
+                    <li>The result is that countries can negotiate mutual reductions: "I'll lower mine if you lower yours." This is the logic behind the WTO and most trade agreements.</li>
+                    <li>This is precisely why I objected to IMF structural adjustment programs forcing developing countries to <strong>unilaterally</strong> drop their tariffs — they gave up their negotiating position and got nothing in return.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Negotiations: the grenade -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Tariffs as Negotiation: The Problem</h2>
+                <blockquote>"You are pulling out a grenade and threatening to hurt both of us at the same time."</blockquote>
+                <ul style="margin-top: 1.5rem;">
+                    <li>Using tariffs as leverage only works if the threat is credible — and if you're willing to follow through even when it hurts you.</li>
+                    <li>The more economically damaging your tariffs are at home, the less credible your threat becomes. Trading partners can simply wait you out.</li>
+                    <li><strong>Current US policy</strong> appears aimed primarily at negotiation — but with rates so high and applied so broadly that they are causing serious domestic damage before any deals are struck.</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- World reaction to Liberation Day -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>World Reaction to Liberation Day Tariffs</h2>
+                <ul>
+                    <li>Many countries did not panic. Three reasons why:</li>
+                </ul>
+                <div class="compare-grid" style="margin-top: 1.5rem;">
+                    <div class="compare-card" style="border-color: rgba(76,141,255,0.2);">
+                        <h4 style="color: var(--accent-blue);">TACO</h4>
+                        <p><strong>Trump Always Chickens Out.</strong> Based on his record, trading partners calculated he would back down before causing serious damage — and largely waited him out.</p>
+                    </div>
+                    <div class="compare-card" style="border-color: rgba(139,92,246,0.2);">
+                        <h4 style="color: var(--accent-violet);">The System</h4>
+                        <p>The US political and legal system would constrain him. The Supreme Court largely did — striking down or limiting the legal basis for the most sweeping tariffs.</p>
+                    </div>
+                    <div class="compare-card" style="border-color: rgba(34,211,238,0.2);">
+                        <h4 style="color: var(--accent-cyan);">Give Him a Win</h4>
+                        <p>Just give Trump something to brag about. A symbolic concession, a photo op, a repackaged existing commitment — and the tariffs come down.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trade deficit = foreign investment -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Trade Deficit Contradiction</h2>
+                <ul>
+                    <li>Liberation Day tariffs were justified as necessary to eliminate the US trade deficit.</li>
+                    <li>At the same time, Trump has repeatedly bragged about securing commitments of foreign investment in the United States.</li>
+                </ul>
+                <div class="callout callout-warn" style="margin-top: 1.5rem;">
+                    <strong>These are the same thing.</strong> Foreign investment <em>is</em> a trade deficit — by definition.
+                </div>
+                <ul style="margin-top: 1.5rem;">
+                    <li>Countries have learned to simply repackage existing plans, pre-announced investments, or business-as-usual activity — and present it as a new commitment secured by Trump's tariff pressure.</li>
+                    <li>Trump declares victory. Tariffs come down. Nothing actually changed.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Trade Conclusion -->
+        <div class="slide slide--conclusion">
+            <div class="slide-content">
+                <h2>Conclusion: Trade &amp; Tariffs</h2>
+                <div class="conclusion-items">
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon warn-bg">📉</div>
+                        <div class="conclusion-text">Maintaining Trump's Liberation Day tariffs would likely have <strong>slowed GDP growth by at least half a percentage point per year</strong> — a permanent drag on the economy.</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon warn-bg">🏭</div>
+                        <div class="conclusion-text">Tariffs <strong>directed labor and capital into less productive work</strong> — protecting industries where the US has no comparative advantage while taxing the industries that do.</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-icon info-bg">💰</div>
+                        <div class="conclusion-text">Revenue gains would have been <strong>modest and temporary</strong> — shrinking as decreasing GDP cuts into income tax revenue.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Table of Contents Overlay -->
+    <div class="toc-overlay" id="tocOverlay">
+        <div class="toc-panel" id="tocPanel">
+            <div class="toc-header">
+                <span class="toc-title">Contents</span>
+                <button class="toc-close" id="tocClose">✕</button>
+            </div>
+            <div id="tocList"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-progress" id="navProgress"></div>
+        <span class="nav-counter" id="navCounter">1 / 36</span>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="btnMenu" aria-label="Table of contents">☰</button>
+            <button class="nav-btn" id="btnPrev" aria-label="Previous slide">←</button>
+            <button class="nav-btn" id="btnNext" aria-label="Next slide">→</button>
+        </div>
+    </nav>
+
+    <script>
+        (() => {
+            const slides = document.querySelectorAll('.slide');
+            const total = slides.length;
+            let current = 0;
+            let currentStep = 0; // 0 = no steps revealed yet
+
+            // Branch system: slides with class slide--branch are off the main flow.
+            // They are grouped with the last non-branch slide before them as their parent.
+            const isBranch = i => slides[i].classList.contains('slide--branch');
+
+            // Build parent map: for each branch slide, which main slide owns it?
+            // Also build branch list per main slide.
+            const branchParent = {};   // branchIndex -> parentIndex
+            const branchChildren = {}; // parentIndex -> [branchIndex, ...]
+            let lastMain = 0;
+            slides.forEach((s, i) => {
+                if (isBranch(i)) {
+                    branchParent[i] = lastMain;
+                    if (!branchChildren[lastMain]) branchChildren[lastMain] = [];
+                    branchChildren[lastMain].push(i);
+                } else {
+                    lastMain = i;
+                }
+            });
+
+            // Build the main-flow index list (non-branch slides only)
+            const mainSlides = Array.from(slides).map((s,i) => i).filter(i => !isBranch(i));
+
+            const counter = document.getElementById('navCounter');
+            const progress = document.getElementById('navProgress');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            function getSteps(slideEl) {
+                return slideEl.querySelectorAll('.step-item');
+            }
+
+            function resetSteps(slideEl) {
+                getSteps(slideEl).forEach(s => s.classList.remove('revealed'));
+            }
+
+            function revealStep(slideEl, stepIndex) {
+                // stepIndex is 1-based matching data-step attribute
+                getSteps(slideEl).forEach(s => {
+                    if (parseInt(s.dataset.step) <= stepIndex) s.classList.add('revealed');
+                    else s.classList.remove('revealed');
+                });
+            }
+
+            function updateHasBranch() {
+                slides.forEach((s, i) => s.classList.remove('has-branch'));
+                if (!isBranch(current) && branchChildren[current]) {
+                    slides[current].classList.add('has-branch');
+                }
+            }
+
+            function goTo(index, enterFromEnd) {
+                if (index < 0 || index >= total) return;
+                slides[current].classList.remove('active', 'has-branch');
+                slides[current].classList.add('exit-left');
+                const prev = current;
+                current = index;
+                setTimeout(() => { slides[prev].classList.remove('exit-left'); }, 600);
+                slides[current].classList.add('active');
+                const steps = getSteps(slides[current]);
+                if (enterFromEnd && steps.length > 0) {
+                    currentStep = steps.length;
+                    revealStep(slides[current], currentStep);
+                } else {
+                    currentStep = 0;
+                    resetSteps(slides[current]);
+                }
+                // Show counter using main-flow position for main slides
+                const mainPos = mainSlides.indexOf(current);
+                if (mainPos >= 0) {
+                    counter.textContent = `${mainPos + 1} / ${mainSlides.length}`;
+                    progress.style.width = `${((mainPos + 1) / mainSlides.length) * 100}%`;
+                } else {
+                    // In a branch — show parent position
+                    const parentPos = mainSlides.indexOf(branchParent[current]);
+                    const siblings = branchChildren[branchParent[current]];
+                    const branchPos = siblings.indexOf(current) + 1;
+                    counter.textContent = `${parentPos + 1}↓${branchPos}`;
+                    progress.style.width = `${((parentPos + 1) / mainSlides.length) * 100}%`;
+                }
+                updateHasBranch();
+            }
+
+            function advance() {
+                const steps = getSteps(slides[current]);
+                if (currentStep < steps.length) {
+                    currentStep++;
+                    revealStep(slides[current], currentStep);
+                } else if (isBranch(current)) {
+                    // Move to next branch sibling, or surface back to main flow
+                    const siblings = branchChildren[branchParent[current]];
+                    const idx = siblings.indexOf(current);
+                    if (idx < siblings.length - 1) {
+                        goTo(siblings[idx + 1], false);
+                    } else {
+                        // Done with branch — advance to next main slide after parent
+                        const parentMainIdx = mainSlides.indexOf(branchParent[current]);
+                        if (parentMainIdx >= 0 && parentMainIdx < mainSlides.length - 1) {
+                            goTo(mainSlides[parentMainIdx + 1], false);
+                        }
+                    }
+                } else {
+                    // Skip branch slides in main flow
+                    const mainIdx = mainSlides.indexOf(current);
+                    if (mainIdx >= 0 && mainIdx < mainSlides.length - 1) {
+                        goTo(mainSlides[mainIdx + 1], false);
+                    }
+                }
+            }
+
+            function retreat() {
+                const steps = getSteps(slides[current]);
+                if (currentStep > 0) {
+                    currentStep--;
+                    revealStep(slides[current], currentStep);
+                } else if (isBranch(current)) {
+                    // Move to previous branch sibling, or surface back to parent
+                    const siblings = branchChildren[branchParent[current]];
+                    const idx = siblings.indexOf(current);
+                    if (idx > 0) {
+                        goTo(siblings[idx - 1], true);
+                    } else {
+                        goTo(branchParent[current], true);
+                    }
+                } else {
+                    const mainIdx = mainSlides.indexOf(current);
+                    if (mainIdx > 0) {
+                        goTo(mainSlides[mainIdx - 1], true);
+                    }
+                }
+            }
+
+            function diveDown() {
+                // From a main slide with branch children, dive to first branch
+                if (!isBranch(current) && branchChildren[current]) {
+                    goTo(branchChildren[current][0], false);
+                }
+            }
+
+            function surfaceUp() {
+                // From a branch slide, return to parent
+                if (isBranch(current)) {
+                    goTo(branchParent[current], true);
+                }
+            }
+
+            btnPrev.addEventListener('click', retreat);
+            btnNext.addEventListener('click', advance);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); advance(); }
+                if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); retreat(); }
+                if (e.key === 'ArrowDown') { e.preventDefault(); diveDown(); }
+                if (e.key === 'ArrowUp') { e.preventDefault(); surfaceUp(); }
+                if (e.key === 'Home') { e.preventDefault(); goTo(mainSlides[0], false); }
+                if (e.key === 'End') { e.preventDefault(); goTo(mainSlides[mainSlides.length - 1], true); }
+            });
+
+            let touchStartX = 0;
+            document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+            document.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 60) { diff > 0 ? advance() : retreat(); }
+            });
+
+            progress.style.width = `${(1 / mainSlides.length) * 100}%`;
+            counter.textContent = `1 / ${mainSlides.length}`;
+            updateHasBranch();
+
+            // Table of Contents
+            const tocOverlay = document.getElementById('tocOverlay');
+            const tocList = document.getElementById('tocList');
+            const btnMenu = document.getElementById('btnMenu');
+            const tocClose = document.getElementById('tocClose');
+
+            function buildTOC() {
+                tocList.innerHTML = '';
+                let mainNum = 0;
+                slides.forEach((slide, i) => {
+                    if (isBranch(i)) return;
+                    mainNum++;
+
+                    // Section headers get their own label row
+                    if (slide.classList.contains('slide--section')) {
+                        const secTitle = slide.querySelector('.section-title');
+                        const secNum = slide.querySelector('.section-number');
+                        if (secTitle) {
+                            const sec = document.createElement('div');
+                            sec.className = 'toc-section';
+                            sec.textContent = (secNum ? secNum.textContent + ': ' : '') + secTitle.textContent.replace(/\n/g,' ').trim();
+                            tocList.appendChild(sec);
+                        }
+                        return;
+                    }
+
+                    // Title slide
+                    let label = '';
+                    const h1 = slide.querySelector('h1');
+                    const h2 = slide.querySelector('h2');
+                    if (slide.classList.contains('slide--title') && h1) {
+                        label = h1.textContent.trim();
+                    } else if (h2) {
+                        label = h2.textContent.trim();
+                    } else {
+                        // Image-only or unnamed slides
+                        const img = slide.querySelector('img');
+                        if (img) label = img.alt || '(image)';
+                        else label = '(slide)';
+                    }
+
+                    const item = document.createElement('div');
+                    item.className = 'toc-item' + (i === current ? ' current' : '');
+                    item.dataset.index = i;
+                    item.innerHTML = `<span class="toc-num">${mainNum}</span><span>${label}</span>`;
+                    item.addEventListener('click', () => {
+                        closeTOC();
+                        goTo(i, false);
+                    });
+                    tocList.appendChild(item);
+
+                    // Show branch children as indented sub-items
+                    if (branchChildren[i]) {
+                        branchChildren[i].forEach((bi, bIdx) => {
+                            const bSlide = slides[bi];
+                            const bImg = bSlide.querySelector('img');
+                            const bLabel = bImg ? bImg.alt : `Detail ${bIdx + 1}`;
+                            const bItem = document.createElement('div');
+                            bItem.className = 'toc-item' + (bi === current ? ' current' : '');
+                            bItem.dataset.index = bi;
+                            bItem.style.paddingLeft = '2rem';
+                            bItem.innerHTML = `<span class="toc-num" style="color:var(--accent-cyan)">↓${bIdx+1}</span><span style="color:var(--text-muted)">${bLabel}</span>`;
+                            bItem.addEventListener('click', () => { closeTOC(); goTo(bi, false); });
+                            tocList.appendChild(bItem);
+                        });
+                    }
+                });
+            }
+
+            function openTOC() {
+                buildTOC();
+                tocOverlay.classList.add('open');
+                // Scroll current item into view
+                const cur = tocList.querySelector('.current');
+                if (cur) cur.scrollIntoView({ block: 'center' });
+            }
+            function closeTOC() { tocOverlay.classList.remove('open'); }
+
+            btnMenu.addEventListener('click', openTOC);
+            tocClose.addEventListener('click', closeTOC);
+            tocOverlay.addEventListener('click', e => { if (e.target === tocOverlay) closeTOC(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTOC(); });
+
+            // Theme toggle
+            const toggle = document.getElementById('themeToggle');
+            const root = document.documentElement;
+            const savedTheme = localStorage.getItem('pres-theme');
+            if (savedTheme === 'light') { root.classList.add('light'); toggle.textContent = '☀️'; }
+
+            toggle.addEventListener('click', () => {
+                root.classList.toggle('light');
+                const isLight = root.classList.contains('light');
+                toggle.textContent = isLight ? '☀️' : '🌙';
+                localStorage.setItem('pres-theme', isLight ? 'light' : 'dark');
+            });
+        })();
+    </script>
+</body>
+</html>
